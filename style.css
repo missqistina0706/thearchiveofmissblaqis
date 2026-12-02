@@ -282,16 +282,91 @@ body.high-contrast-mode {
     white-space: nowrap;
 }
 
-.hero-grid {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1.15fr 1fr;
-    gap: 36px;
-    align-items: center;
-    position: relative;
-    z-index: 5;
-}
+  .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .archive-digital-clock {
+            margin-top: 18px;
+            max-width: 320px;
+            background: rgba(255, 248, 230, 0.96);
+            color: #362a22;
+            border: 1px solid rgba(255, 248, 230, 0.35);
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .dclock-top-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .dclock-live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #676338;
+            display: inline-block;
+        }
+
+        .dclock-label {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            color: #533f2d;
+            margin-right: auto;
+        }
+
+        .dclock-format-btn {
+            border: 1px solid rgba(83, 63, 45, 0.3);
+            background: #fff8e6;
+            color: #362a22;
+            border-radius: 999px;
+            padding: 3px 9px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .dclock-format-btn:hover {
+            background: #676338;
+            color: #fff8e6;
+            border-color: #676338;
+        }
+
+        .dclock-time-display {
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #362a22;
+            line-height: 1.2;
+        }
+
+        .dclock-date-display {
+            margin-top: 4px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #533f2d;
+        }
+
+        @media (max-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+        }
 
 .hero-kicker {
     font-size: 30px;
