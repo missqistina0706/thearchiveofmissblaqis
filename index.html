@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Nurqistina Balqis Binti Suhaidi">
+    <meta name="description" content="The Archive of Miss Balqis — Luxury Editorial Personal Website (IMD 318)">
+    <title>HOME | The Archive of Miss Balqis</title>
+
+    <!-- Luxury Editorial & Serif Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .archive-digital-clock {
+            margin-top: 18px;
+            max-width: 320px;
+            background: rgba(255, 248, 230, 0.96);
+            color: #362a22;
+            border: 1px solid rgba(255, 248, 230, 0.35);
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .dclock-top-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .dclock-live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #676338;
+            display: inline-block;
+        }
+
+        .dclock-label {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            color: #533f2d;
+            margin-right: auto;
+        }
+
+        .dclock-format-btn {
+            border: 1px solid rgba(83, 63, 45, 0.3);
+            background: #fff8e6;
+            color: #362a22;
+            border-radius: 999px;
+            padding: 3px 9px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .dclock-format-btn:hover {
+            background: #676338;
+            color: #fff8e6;
+            border-color: #676338;
+        }
+
+        .dclock-time-display {
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #362a22;
+            line-height: 1.2;
+        }
+
+        .dclock-date-display {
+            margin-top: 4px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #533f2d;
+        }
+
+        @media (max-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- 3D Floating Dust & Editorial Grid Canvas -->
+    <canvas id="luxury-3d-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Masthead Strip -->
+    <div class="top-masthead-strip">
+        <span>ISSUE NO. 01 &bull; AUTUMN ARCHIVE</span>
+        <span class="masthead-center">THE ARCHIVE OF MISS BALQIS</span>
+        <span>IMD 318 &bull; EXCLUSIVE EDITION</span>
+    </div>
+
+    <!-- Main Editorial Header & 6-Chapter Pill Navigation -->
+    <header class="editorial-header">
+        <div class="header-inner">
+            <!-- Left: 3D Rotating Monogram Seal -->
+            <a href="index.html" class="brand-lockup" title="Return to Home">
+                <div class="monogram-seal-3d">
+                    <div class="seal-ring">
+                        <span>MB</span>
+                    </div>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-top">The Archive</span>
+                    <span class="brand-bottom">of Miss Balqis</span>
+                </div>
+            </a>
+
+            <!-- Center: 7 Pill Links (Home + 6 Chapters including Contact) -->
+            <nav class="pill-nav" aria-label="Main Website Navigation">
+                <a href="index.html" class="nav-pill active">HOME</a>
+                <a href="biodata.html" class="nav-pill">ABOUT ME</a>
+                <a href="experience.html" class="nav-pill">EXPERIENCE</a>
+                <a href="education.html" class="nav-pill">EDUCATION</a>
+                <a href="family.html" class="nav-pill">FAMILY</a>
+                <a href="gallery.html" class="nav-pill">GALLERY</a>
+                <a href="contact.html" class="nav-pill">CONTACT</a>
+            </nav>
+
+            <!-- Right: Accessibility Controls (Rubric Requirement) -->
+            <div class="a11y-controls" role="group" aria-label="Accessibility Controls">
+                <button type="button" id="btn-font-dec" class="a11y-btn" title="Decrease Font Size">A<sup>&minus;</sup></button>
+                <button type="button" id="btn-font-inc" class="a11y-btn" title="Increase Font Size">A<sup>+</sup></button>
+                <button type="button" id="btn-contrast" class="a11y-btn" title="Toggle High Contrast">&#9680;</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Perkataan Bergerak (Luxury Editorial Ticker / Marquee) -->
+    <div class="marquee-container" aria-label="Editorial Highlights Ticker">
+        <div class="marquee-track">
+            <span>WELCOME TO THE ARCHIVE OF MISS BALQIS &bull;</span>
+            <span>NURQISTINA BALQIS BINTI SUHAIDI (2024254578) &bull;</span>
+            <span>DIPLOMA IN INFORMATION MANAGEMENT (CDIM110) &bull;</span>
+            <span>UiTM CAWANGAN JOHOR, KAMPUS SEGAMAT &bull;</span>
+            <span>&ldquo;LIFE SMELLS LIKE LOVE WHEN YOU SEE BEAUTY IN EVERYTHING&rdquo; &bull;</span>
+            <!-- Duplicate for seamless infinite scroll -->
+            <span>WELCOME TO THE ARCHIVE OF MISS BALQIS &bull;</span>
+            <span>NURQISTINA BALQIS BINTI SUHAIDI (2024254578) &bull;</span>
+            <span>DIPLOMA IN INFORMATION MANAGEMENT (CDIM110) &bull;</span>
+            <span>UiTM CAWANGAN JOHOR, KAMPUS SEGAMAT &bull;</span>
+            <span>&ldquo;LIFE SMELLS LIKE LOVE WHEN YOU SEE BEAUTY IN EVERYTHING&rdquo; &bull;</span>
+        </div>
+    </div>
+
+    <!-- HERO COVER SECTION (Inspired by Editorial Layout) -->
+    <section class="magazine-hero">
+        <div class="hero-backdrop-typography" aria-hidden="true">
+            <span>MISS BALQIS</span>
+        </div>
+
+        <div class="hero-grid">
+            <!-- Left Column: Editorial Intro & Live Digital Clock -->
+            <div class="hero-left-col">
+                <p class="hero-kicker">THE QISTINA ARCHIVE</p>
+                <p class="hero-lead-copy">
+                    Dear reader, welcome to my little corner of the world. Take a moment to explore the pages, stories, and memories collected here
+                </p>
+
+                <!-- Live Digital Clock Plaque (Fall Moss Accent) -->
+                <div class="archive-digital-clock" aria-label="Live Digital Clock">
+                    <div class="dclock-top-row">
+                        <span class="dclock-live-dot" aria-hidden="true"></span>
+                        <span class="dclock-label">LIVE CLOCK</span>
+                        <button type="button" id="dclock-format-toggle" class="dclock-format-btn" title="Switch 12-hour / 24-hour format">12H</button>
+                    </div>
+
+                    <div id="dclock-time" class="dclock-time-display">09:24:00 AM</div>
+                    <div id="dclock-date" class="dclock-date-display">Wednesday, 2 Dec 2026</div>
+                </div>
+            </div>
+
+            <!-- Center Column: 3D Floating Hero Portrait of Me -->
+            <div class="hero-center-col">
+                <div class="hero-portrait-frame tilt-3d" data-tilt>
+                    <div class="portrait-badge">EDITION 2026</div>
+                    <img src="portrait-main.jpeg"
+                         alt="Profile Picture of Nurqistina Balqis Binti Suhaidi"
+                         class="hero-portrait-img">
+                    <div class="portrait-caption-bar">
+                        <span>NURQISTINA BALQIS</span>
+                        <span>ID: 2024254578</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Quick Stats & Direct Contact CTA -->
+            <div class="hero-right-col">
+                <p class="hero-side-note">
+                    A glimpse into my world, where personal stories, cherished memories, and meaningful moments come together.
+                </p>
+
+                <div class="stat-box-moss tilt-3d" data-tilt>
+                    <span class="stat-number">06</span>
+                    <span class="stat-label">CURATED CHAPTERS OF LIFE, EDUCATION &amp; HERITAGE</span>
+                </div>
+
+                <a href="contact.html" class="luxury-cta-btn">GET IN TOUCH &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: LITTLE INTRODUCTION OF ME (Oat Milk Editorial Spread) -->
+    <section id="about-section" class="editorial-spread-light">
+        <div class="section-container">
+            <div class="spread-header">
+                <h1 class="spread-title">LITTLE INTRODUCTION OF ME</h1>
+                <p class="spread-subtitle">
+                    Every little detail tells you something about me, from my favourite things to the way I see the world.
+                </p>
+            </div>
+
+            <div class="intro-grid">
+                <!-- Profile Card with Formal Photo -->
+                <div class="intro-profile-card tilt-3d" data-tilt>
+                    <div class="intro-img-wrap">
+                        <img src="portrait-id.jpeg"
+                             onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=85'"
+                             alt="Formal Portrait of Miss Balqis">
+                    </div>
+                    <div class="intro-card-footer">
+                        <h3>NURQISTINA BALQIS</h3>
+                        <p>CDIM110 &bull; Information Management</p>
+                    </div>
+                </div>
+
+                <!-- Editorial Biography Text -->
+                <div class="intro-story-box">
+                    <span class="folio-label">FOLIO 01 &bull; BIOGRAPHY</span>
+                    <p class="dropcap-text">
+                        Hello! I&rsquo;m <strong>Miss Balqis</strong>, a dedicated <em>Diploma in Information Management</em>
+                        student at <strong>UiTM Cawangan Johor, Kampus Segamat</strong>. I created this space to share a little about myself, my interests, my university life, and the experiences that have shaped me along the way. Think of it as a collection of stories, memories, and moments worth keeping.
+                    </p>
+                    <p class="body-text">
+                        A space where I can express myself, share what I love, and keep the little moments that make life special.
+                    </p>
+
+                    <!-- Structured Student Info Table (Rubric: Tables) -->
+                    <table class="editorial-table">
+                        <tbody>
+                            <tr>
+                                <th>FULL NAME</th>
+                                <td>Nurqistina Balqis Binti Suhaidi</td>
+                            </tr>
+                            <tr>
+                                <th>STUDENT ID</th>
+                                <td>2024254578</td>
+                            </tr>
+                            <tr>
+                                <th>PROGRAMME</th>
+                                <td>CDIM110 &ndash; Diploma in Information Management</td>
+                            </tr>
+                            <tr>
+                                <th>CAMPUS</th>
+                                <td>UiTM Cawangan Johor, Kampus Segamat</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: MY PHILOSOPHY (Autumn Soil Dark Luxury Banner) -->
+    <section id="philosophy-section" class="philosophy-dark-banner">
+        <div class="section-container philosophy-grid">
+            <div class="philosophy-visual tilt-3d" data-tilt>
+                <img src="philosophy-art.jpeg"
+                     onerror="this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=85'"
+                     alt="Editorial Aesthetic Visual">
+                <div class="philosophy-overlay-text">
+                    <span>A MINDSET THAT</span>
+                    <span class="highlight-moss">INSPIRES</span>
+                </div>
+            </div>
+
+            <div class="philosophy-content">
+                <span class="folio-label light">FOLIO 02 &bull; CORE BELIEF</span>
+                <h2 class="philosophy-heading">MY PHILOSOPHY</h2>
+                <blockquote class="main-philosophy-quote">
+                    &ldquo;Life smells like love when you see beauty in everything.&rdquo;
+                </blockquote>
+                <p class="philosophy-desc">
+                    I believe that grace, curiosity, and discipline transform ordinary moments into lasting achievements.
+                    Whether managing complex information archives or crafting visual stories, I approach every task
+                    with sincerity and purpose.
+                </p>
+
+                <!-- 3 Core Pillars List (Rubric: Lists) -->
+                <ul class="philosophy-pillars">
+                    <li><strong>01. Grace in Detail:</strong> Precision and beauty belong together in every creation.</li>
+                    <li><strong>02. Lifelong Curiosity:</strong> Every challenge is an invitation to learn and grow.</li>
+                    <li><strong>03. Authentic Connection:</strong> Valuing family, community, and meaningful collaboration.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: SIX CHAPTERS OF MISS BALQIS (Including Contact.html) -->
+    <section id="chapters-section" class="chapters-showcase">
+        <div class="section-container">
+            <div class="chapters-top-bar">
+                <div>
+                    <span class="folio-label">CURATED DIRECTORY</span>
+                    <h2 class="chapters-main-title">SIX CHAPTERS OF MISS BALQIS</h2>
+                </div>
+                <a href="contact.html" class="outline-dark-btn">CONNECT WITH ME &nearr;</a>
+            </div>
+
+            <!-- 6 Interactive 3D Chapter Cards -->
+            <div class="six-chapters-grid">
+                <!-- Chapter 1 -->
+                <a href="biodata.html" class="chapter-card tilt-3d" data-tilt>
+                    <div class="chapter-img-box">
+                        <span class="chapter-num">I</span>
+                        <img src="nav-biodata.jpeg"
+                             alt="Chapter 1: ABOUT ME">
+                    </div>
+                    <div class="chapter-info">
+                        <h3>BIODATA</h3>
+                        <p>Personal profile, identity, hobbies, and origins.</p>
+                    </div>
+                </a>
+
+                <!-- Chapter 2 -->
+                <a href="experience.html" class="chapter-card tilt-3d" data-tilt>
+                    <div class="chapter-img-box">
+                        <span class="chapter-num">II</span>
+                        <img src="nav-experience.jpeg"
+                             onerror="this.src='https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=500&q=80'"
+                             alt="Chapter 2: Experience">
+                    </div>
+                    <div class="chapter-info">
+                        <h3>EXPERIENCE</h3>
+                        <p>Leadership roles, volunteerism, and campus activities.</p>
+                    </div>
+                </a>
+
+                <!-- Chapter 3 -->
+                <a href="education.html" class="chapter-card tilt-3d" data-tilt>
+                    <div class="chapter-img-box">
+                        <span class="chapter-num">III</span>
+                        <img src="nav-education.jpeg"
+                             alt="Chapter 3: Education">
+                    </div>
+                    <div class="chapter-info">
+                        <h3>EDUCATION</h3>
+                        <p>Academic journey from school to UiTM Segamat.</p>
+                    </div>
+                </a>
+
+                <!-- Chapter 4 -->
+                <a href="family.html" class="chapter-card tilt-3d" data-tilt>
+                    <div class="chapter-img-box">
+                        <span class="chapter-num">IV</span>
+                        <img src="nav-family.jpeg"
+                             onerror="this.src='https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=500&q=80'"
+                             alt="Chapter 4: Family">
+                    </div>
+                    <div class="chapter-info">
+                        <h3>FAMILY</h3>
+                        <p>My beloved parents, siblings, and cherished pillars.</p>
+                    </div>
+                </a>
+
+                <!-- Chapter 5 -->
+                <a href="gallery.html" class="chapter-card tilt-3d" data-tilt>
+                    <div class="chapter-img-box">
+                        <span class="chapter-num">V</span>
+                        <img src="nav-gallery.jpeg"
+                             onerror="this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=500&q=80'"
+                             alt="Chapter 5: Gallery">
+                    </div>
+                    <div class="chapter-info">
+                        <h3>GALLERY</h3>
+                        <p>Captured moments, aesthetic snapshots, and memories.</p>
+                    </div>
+                </a>
+
+                <!-- Chapter 6 (ADD ON CONTACT.HTML) -->
+                <a href="contact.html" class="chapter-card featured-contact tilt-3d" data-tilt>
+                    <div class="chapter-img-box">
+                        <span class="chapter-num">VI</span>
+                        <img src="nav-contact.jpeg"
+                             onerror="this.src='https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&w=500&q=80'"
+                             alt="Chapter 6: Contact">
+                    </div>
+                    <div class="chapter-info">
+                        <h3>CONTACT</h3>
+                        <p>Social links, campus map, and direct message inquiries.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Authority, Dates & Ownership for IMD 318) -->
+    <footer class="luxury-footer centered-sitemap-footer">
+        <div class="sitemap-footer-inner">
+            <div class="footer-monogram-lockup" aria-hidden="true">
+                <span>M</span>
+                <em class="footer-amp">&amp;</em>
+                <span>B</span>
+  <div class="hero-backdrop-typography" aria-hidden="true">
+            <span>MISS BALQIS</span>
+        </div>
+
+            </div>
+
+            <nav class="footer-sitemap-row" aria-label="Footer Site Map">
+                <span class="sitemap-heading">SITE MAP:</span>
+                <a href="index.html">HOME</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="biodata.html">ABOUT</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="education.html">EDUCATION</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="experience.html">EXPERIENCE</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="family.html">FAMILY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="gallery.html">GALLERY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="contact.html">CONTACT</a>
+            </nav>
+
+            <p class="footer-dates-line">
+                CREATED: 15 NOVEMBER 2026 &middot; LAST UPDATED: 30 NOVEMBER 2026 &middot; IMD 318 INDIVIDUAL PROJECT
+            </p>
+
+            <p class="footer-a11y-line">
+                ACCESSIBILITY SUPPORT: COMPATIBLE WITH SCREEN READERS &amp; W3C WAI GUIDELINES &middot; BEST VIEWED IN CHROME / EDGE (1920&times;1080)
+            </p>
+
+            <p class="footer-copyright-line">
+                &copy; 2026 NURQISTINA BALQIS BINTI SUHAIDI (2024254578) &middot; PERSONAL PORTFOLIO &amp; ARCHIVE
+            </p>
+
+            <a href="#top" class="back-to-top-link">BACK TO TOP &uarr;</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const timeEl = document.getElementById("dclock-time");
+            const dateEl = document.getElementById("dclock-date");
+            const toggleBtn = document.getElementById("dclock-format-toggle");
+
+            if (!timeEl || !dateEl) return;
+
+            let use24Hour = false;
+            const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+            function pad2(num) {
+                return String(num).padStart(2, "0");
+            }
+
+            function updateDigitalClock() {
+                const now = new Date();
+                const rawHours = now.getHours();
+                const minutes = pad2(now.getMinutes());
+                const seconds = pad2(now.getSeconds());
+
+                if (use24Hour) {
+                    timeEl.textContent = `${pad2(rawHours)}:${minutes}:${seconds}`;
+                } else {
+                    const period = rawHours >= 12 ? "PM" : "AM";
+                    const hours12 = pad2(rawHours % 12 || 12);
+                    timeEl.textContent = `${hours12}:${minutes}:${seconds} ${period}`;
+                }
+
+                dateEl.textContent = `${weekdays[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+            }
+
+            toggleBtn?.addEventListener("click", () => {
+                use24Hour = !use24Hour;
+                toggleBtn.textContent = use24Hour ? "24H" : "12H";
+                updateDigitalClock();
+            });
+
+            updateDigitalClock();
+            setInterval(updateDigitalClock, 1000);
+        });
+    </script>
+</body>
+</html>

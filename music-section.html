@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Nurqistina Balqis Binti Suhaidi">
+    <meta name="description" content="Music Section — Favourite Songs, Albums & Artists of Miss Balqis (IMD 318)">
+    <title>MUSIC SECTION | The Archive of Miss Balqis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================================================
+           MUSIC SECTION EDITORIAL STYLES (LUXURY VINYL & SPOTIFY ARCHIVE)
+           ========================================================================== */
+        .music-page-hero {
+            background: radial-gradient(circle at 50% 25%, var(--walnut-brown) 0%, var(--autumn-soil) 85%);
+            padding: 46px 32px 54px;
+            text-align: center;
+            border-bottom: 1px solid var(--gold-hairline);
+            position: relative;
+            z-index: 10;
+        }
+
+        .music-page-hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+            letter-spacing: 3px;
+            color: var(--oat-milk);
+            margin-bottom: 10px;
+        }
+
+        .music-page-hero p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 21px;
+            color: var(--oat-soft);
+            max-width: 680px;
+            margin: 0 auto 22px;
+        }
+
+        .back-biodata-pill {
+            display: inline-block;
+            text-decoration: none;
+            background-color: var(--oat-milk);
+            color: var(--autumn-soil);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 9px 20px;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .back-biodata-pill:hover {
+            background-color: var(--fall-moss);
+            color: var(--oat-milk);
+        }
+
+        /* Light Editorial Spread for Songs & Albums */
+        .music-spread-light {
+            background-color: var(--oat-milk);
+            color: var(--autumn-soil);
+            padding: 64px 32px 76px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .music-container {
+            max-width: 1260px;
+            margin: 0 auto;
+        }
+
+        .music-section-bar {
+            background-color: var(--autumn-soil);
+            color: var(--oat-milk);
+            padding: 13px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--autumn-soil);
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px rgba(54, 42, 34, 0.14);
+        }
+
+        .music-section-bar.spaced {
+            margin-top: 58px;
+        }
+
+        .music-bar-title {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+        }
+
+        .music-bar-tag {
+            font-size: 10.5px;
+            letter-spacing: 2.2px;
+            font-weight: 600;
+            opacity: 0.92;
+        }
+
+        /* 3-Column Grid for 6 Favourite Songs */
+        .songs-six-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .music-embed-card {
+            background-color: var(--fall-moss);
+            border: 1.5px solid var(--walnut-brown);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 26px rgba(54, 42, 34, 0.1);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+
+        .music-embed-card:hover {
+            border-color: var(--autumn-soil);
+            box-shadow: 0 22px 40px rgba(54, 42, 34, 0.2);
+        }
+
+        .track-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .track-badge {
+            background-color: var(--autumn-soil);
+            color: var(--oat-milk);
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            padding: 5px 11px;
+            border-radius: 50px;
+        }
+
+        .track-badge.top-album {
+            background-color: var(--fall-moss);
+        }
+
+        .track-index-label {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--oat-milk);
+        }
+
+        .track-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--oat-milk);
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .track-artist-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 17px;
+            color: var(--oat-milk);
+            margin-bottom: 14px;
+        }
+
+        .spotify-frame-wrap {
+            margin-top: auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--dark-hairline);
+            background-color: var(--oat-milk);
+        }
+
+        .spotify-frame-wrap iframe {
+            display: block;
+            width: 100%;
+            height: 352px;
+            border: 0;
+        }
+
+        /* Albums Grid (2x2 so Top 3 + 4th Album sit cleanly) */
+        .albums-four-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 26px;
+        }
+
+        /* Dark Autumn Soil Section for Top 10 Favourite Artists */
+        .artists-dark-section {
+            background-color: var(--autumn-soil);
+            color: var(--oat-milk);
+            padding: 72px 32px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .artists-header {
+            max-width: 1260px;
+            margin: 0 auto 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid var(--gold-hairline);
+            padding-bottom: 18px;
+        }
+
+        .artists-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+            letter-spacing: 2px;
+        }
+
+        .artists-header p {
+            font-size: 13px;
+            color: var(--oat-soft);
+            max-width: 430px;
+        }
+
+        .artists-ten-grid {
+            max-width: 1260px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .artist-plaque-card {
+            background-color: var(--walnut-brown);
+            border: 1px solid var(--gold-hairline);
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: var(--shadow-3d);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+
+        .artist-plaque-card:hover {
+            background-color: var(--fall-moss);
+            border-color: var(--oat-milk);
+        }
+
+        .artist-rank-num {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background-color: var(--autumn-soil);
+            color: var(--oat-milk);
+            padding: 4px 10px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+
+        .artist-name-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--oat-milk);
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 1024px) {
+            .songs-six-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .artists-ten-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .songs-six-grid,
+            .albums-four-grid {
+                grid-template-columns: 1fr;
+            }
+            .music-section-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="luxury-3d-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Masthead Strip -->
+    <div class="top-masthead-strip">
+        <span>CHAPTER I &bull; FACTS ABOUT ME</span>
+        <span class="masthead-center">THE ARCHIVE OF MISS BALQIS</span>
+        <span>SOUNDTRACK &amp; VINYL ARCHIVE</span>
+    </div>
+
+    <!-- Main Editorial Header -->
+    <header class="editorial-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-lockup" title="Return to Home">
+                <div class="monogram-seal-3d">
+                    <div class="seal-ring">
+                        <span>MB</span>
+                    </div>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-top">the archive</span>
+                    <span class="brand-bottom">of miss balqis</span>
+                </div>
+            </a>
+
+            <nav class="pill-nav" aria-label="Main Website Navigation">
+                <a href="index.html" class="nav-pill" data-en="HOME" data-bm="UTAMA">HOME</a>
+                <a href="biodata.html" class="nav-pill active" data-en="ABOUT ME" data-bm="BIODATA">BIO DATA</a>
+                <a href="experience.html" class="nav-pill" data-en="EXPERIENCE" data-bm="PENGALAMAN">EXPERIENCE</a>
+                <a href="education.html" class="nav-pill" data-en="EDUCATION" data-bm="PENDIDIKAN">EDUCATION</a>
+                <a href="family.html" class="nav-pill" data-en="FAMILY" data-bm="KELUARGA">FAMILY</a>
+                <a href="gallery.html" class="nav-pill" data-en="GALLERY" data-bm="GALERI">GALLERY</a>
+                <a href="contact.html" class="nav-pill" data-en="CONTACT" data-bm="HUBUNGI">CONTACT</a>
+            </nav>
+
+            <!-- Language Switcher (EN / BM) & Accessibility Controls -->
+            <div class="a11y-controls" role="group" aria-label="Language and Accessibility Controls">
+                <button type="button" id="btn-lang-toggle" class="a11y-btn lang-btn" title="Switch Language: English / Bahasa Melayu">BM</button>
+                <button type="button" id="btn-font-dec" class="a11y-btn" title="Decrease Font Size">A<sup>&minus;</sup></button>
+                <button type="button" id="btn-font-inc" class="a11y-btn" title="Increase Font Size">A<sup>+</sup></button>
+                <button type="button" id="btn-contrast" class="a11y-btn" title="Toggle High Contrast">&#9680;</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="music-page-hero">
+        <h1 data-en="MUSIC SECTION" data-bm="SEKSYEN MUZIK">MUSIC SECTION</h1>
+        <p data-en="&ldquo;My personal rotation of favourite tracks, signature albums, and artists that define every mood.&rdquo;"
+           data-bm="&ldquo;Koleksi lagu kegemaran, album pilihan, dan artis kesukaan yang mewarnai setiap suasana hati saya.&rdquo;">
+            &ldquo;My personal rotation of favourite tracks, signature albums, and artists that define every mood.&rdquo;
+        </p>
+        <a href="biodata.html" class="back-biodata-pill" data-en="&larr; BACK TO BIO DATA" data-bm="&larr; KEMBALI KE BIODATA">&larr; BACK TO BIO DATA</a>
+    </section>
+
+    <!-- PART 1 & 2: FAV SONGS (6 LIST) & FAV ALBUMS (TOP THREE + ARCHIVE) -->
+    <section class="music-spread-light">
+        <div class="music-container">
+
+            <!-- FAVOURITE SONGS (6 TRACKS) -->
+            <div class="music-section-bar">
+                <span class="music-bar-title" data-en="FAV SONGS &bull; 6 TRACK LIST" data-bm="LAGU KEGEMARAN &bull; SENARAI 6 LAGU">FAV SONGS &bull; 6 TRACK LIST</span>
+                <span class="music-bar-tag" data-en="SPOTIFY SOUNDTRACK" data-bm="RUNUT BUNYI SPOTIFY">SPOTIFY SOUNDTRACK</span>
+            </div>
+
+            <div class="songs-six-grid">
+                <!-- a) Touch It - Ariana Grande -->
+                <article class="music-embed-card tilt-3d" data-tilt>
+                    <div class="track-card-top">
+                        <span class="track-badge">FAV SONG</span>
+                        <span class="track-index-label">01 / 06</span>
+                    </div>
+                    <h2 class="track-heading">Touch It</h2>
+                    <p class="track-artist-sub">Ariana Grande</p>
+                    <div class="spotify-frame-wrap">
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6WikCGNUbXFmXoLre7vjeW?utm_source=generator&si=51a2e790868243ce" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                </article>
+
+                <!-- b) Wildest Dreams - Taylor Swift -->
+                <article class="music-embed-card tilt-3d" data-tilt>
+                    <div class="track-card-top">
+                        <span class="track-badge">FAV SONG</span>
+                        <span class="track-index-label">02 / 06</span>
+                    </div>
+                    <h2 class="track-heading">Wildest Dreams</h2>
+                    <p class="track-artist-sub">Taylor Swift</p>
+                    <div class="spotify-frame-wrap">
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3fVnlF4pGqWI9flVENcT28?utm_source=generator&si=869c40f889034766" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                </article>
+
+                <!-- c) Right Here Right Now - Zac Efron & Vanessa Hudgens -->
+                <article class="music-embed-card tilt-3d" data-tilt>
+                    <div class="track-card-top">
+                        <span class="track-badge">FAV SONG</span>
+                        <span class="track-index-label">03 / 06</span>
+                    </div>
+                    <h2 class="track-heading">Right Here Right Now</h2>
+                    <p class="track-artist-sub">Zac Efron &amp; Vanessa Hudgens (High School Musical)</p>
+                    <div class="spotify-frame-wrap">
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2NSuyyHwTVOHX475sopJ30?utm_source=generator&si=dba72f5e11454660" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                </article>
+
+                <!-- d) Call Out My Name - The Weeknd -->
+                <article class="music-embed-card tilt-3d" data-tilt>
+                    <div class="track-card-top">
+                        <span class="track-badge">FAV SONG</span>
+                        <span class="track-index-label">04 / 06</span>
+                    </div>
+                    <h2 class="track-heading">Call Out My Name</h2>
+                    <p class="track-artist-sub">The Weeknd</p>
+                    <div class="spotify-frame-wrap">
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/09mEdoA6zrmBPgTEN5qXmN?utm_source=generator&si=21847a24aef749b5" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                </article>
+
+                <!-- e) How Long - Charlie Puth -->
+                <article class="music-embed-card tilt-3d" data-tilt>
+                    <div class="track-card-top">
+                        <span class="track-badge">FAV SONG</span>
+                        <span class="track-index-label">05 / 06</span>
+                    </div>
+                    <h2 class="track-heading">How Long</h2>
+                    <p class="track-artist-sub">Charlie Puth</p>
+                    <div class="spotify-frame-wrap">
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6wmAHw1szh5RCKSRjiXhPe?utm_source=generator&si=5319dd8300624eb6" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                </article>
+
+                <!-- f) Peter Pan - EXO -->
+                <article class="music-embed-card tilt-3d" data-tilt>
+                    <div class="track-card-top">
+                        <span class="track-badge">FAV SONG</span>
+                        <span class="track-index-label">06 / 06</span>
+                    </div>
+                    <h2 class="track-heading">Peter Pan</h2>
+                    <p class="track-artist-sub">EXO</p>
+                    <div class="spotify-frame-wrap">
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0FF1qj8n4vZEzY54Kt5qh1?utm_source=generator&si=b59a397b891849a1" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                </article>
+            </div>
+
+            <!-- FAVOURITE ALBUMS (TOP THREE + EXTRA ALBUM EMBED) -->
+            <div class="music-section-bar spaced">
+                <span class="music-bar-title" data-en="FAV ALBUMS &bull; TOP THREE PICKS" data-bm="ALBUM KEGEMARAN &bull; TOP 3 PILIHAN">FAV ALBUMS &bull; TOP THREE PICKS</span>
+                <span class="music-bar-tag" data-en="FULL ALBUM REELS" data-bm="REEL ALBUM PENUH">FULL ALBUM REELS</span>
+            </div>
+
+            <div class="albums-four-grid">
+                <!-- 1) Dangerous Woman - Ariana Grande -->
+                <article class="music-embed-card tilt-3d" data-tilt>
+                    <div class="track-card-top">
+                        <span class="track-badge top-album" data-en="TOP #01 ALBUM" data-bm="ALBUM #01">TOP #01 ALBUM</span>
+                        <span class="track-index-label">TOP 3</span>
+                    </div>
+                    <h2 class="track-heading">Dangerous Woman Album</h2>
+                    <p class="track-artist-sub">Ariana Grande</p>
+                    <div class="spotify-frame-wrap">
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/1QRP5lutJodPixU2EWfnD7?utm_source=generator&si=89f36d0c64374936" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                </article>
+
+                <!-- 2) My World - Justin Bieber -->
+                <article class="music-embed-card tilt-3d" data-tilt>
+                    <div class="track-card-top">
+                        <span class="track-badge top-album" data-en="TOP #02 ALBUM" data-bm="ALBUM #02">TOP #02 ALBUM</span>
+                        <span class="track-index-label">TOP 3</span>
+                    </div>
+                    <h2 class="track-heading">My World Album</h2>
+                    <p class="track-artist-sub">Justin Bieber</p>
+                    <div class="spotify-frame-wrap">
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/1rG5TDs3jYh6OU753I54CI?utm_source=generator&si=81b9fa2a18a74b1d" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                </article>
+
+                <!-- 3) 1989 - Taylor Swift -->
+                <article class="music-embed-card tilt-3d" data-tilt>
+                    <div class="track-card-top">
+                        <span class="track-badge top-album" data-en="TOP #03 ALBUM" data-bm="ALBUM #03">TOP #03 ALBUM</span>
+                        <span class="track-index-label">TOP 3</span>
+                    </div>
+                    <h2 class="track-heading">1989 Album</h2>
+                    <p class="track-artist-sub">Taylor Swift</p>
+                    <div class="spotify-frame-wrap">
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/5fy0X0JmZRZnVa2UEicIOl?utm_source=generator&si=7d6030a118ca42a2" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                </article>
+
+                <!-- 4) Nine Track Mind - Charlie Puth -->
+                <article class="music-embed-card tilt-3d" data-tilt>
+                    <div class="track-card-top">
+                        <span class="track-badge" data-en="BONUS ALBUM" data-bm="ALBUM BONUS">BONUS ALBUM</span>
+                        <span class="track-index-label">#04</span>
+                    </div>
+                    <h2 class="track-heading">Nine Track Mind Album</h2>
+                    <p class="track-artist-sub">Charlie Puth</p>
+                    <div class="spotify-frame-wrap">
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/5Nwsra93UQYJ6xxcjcE10x?utm_source=generator&si=81d2003709924652" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PART 3: FAV ARTISTS (10 ARTISTS) -->
+    <section class="artists-dark-section">
+        <div class="artists-header">
+            <div>
+                <span class="folio-label light" data-en="VOCALS &amp; ICONIC SOUND" data-bm="VOKAL &amp; IKON MUZIK">VOCALS &amp; ICONIC SOUND</span>
+                <h2 data-en="FAV ARTISTS" data-bm="ARTIS KEGEMARAN">FAV ARTISTS</h2>
+            </div>
+            <p data-en="Ten artists whose voices, melodies, and eras remain constants in my personal playlist."
+               data-bm="Sepuluh artis yang suara, melodi, dan era muzik mereka sentiasa menjadi pilihan utama dalam senarai main saya.">
+                Ten artists whose voices, melodies, and eras remain constants in my personal playlist.
+            </p>
+        </div>
+
+        <div class="artists-ten-grid">
+            <div class="artist-plaque-card tilt-3d" data-tilt>
+                <span class="artist-rank-num">#01</span>
+                <div class="artist-name-title">Ariana Grande</div>
+            </div>
+            <div class="artist-plaque-card tilt-3d" data-tilt>
+                <span class="artist-rank-num">#02</span>
+                <div class="artist-name-title">Taylor Swift</div>
+            </div>
+            <div class="artist-plaque-card tilt-3d" data-tilt>
+                <span class="artist-rank-num">#03</span>
+                <div class="artist-name-title">Justin Bieber</div>
+            </div>
+            <div class="artist-plaque-card tilt-3d" data-tilt>
+                <span class="artist-rank-num">#04</span>
+                <div class="artist-name-title">Rihanna</div>
+            </div>
+            <div class="artist-plaque-card tilt-3d" data-tilt>
+                <span class="artist-rank-num">#05</span>
+                <div class="artist-name-title">Bruno Mars</div>
+            </div>
+            <div class="artist-plaque-card tilt-3d" data-tilt>
+                <span class="artist-rank-num">#06</span>
+                <div class="artist-name-title">Cardi B</div>
+            </div>
+            <div class="artist-plaque-card tilt-3d" data-tilt>
+                <span class="artist-rank-num">#07</span>
+                <div class="artist-name-title">Billie Eilish</div>
+            </div>
+            <div class="artist-plaque-card tilt-3d" data-tilt>
+                <span class="artist-rank-num">#08</span>
+                <div class="artist-name-title">Charlie Puth</div>
+            </div>
+            <div class="artist-plaque-card tilt-3d" data-tilt>
+                <span class="artist-rank-num">#09</span>
+                <div class="artist-name-title">Celine Dion</div>
+            </div>
+            <div class="artist-plaque-card tilt-3d" data-tilt>
+                <span class="artist-rank-num">#10</span>
+                <div class="artist-name-title">Maroon 5</div>
+            </div>
+        </div>
+    </section>
+
+      <!-- Centered Site Map Footer -->
+     <footer class="luxury-footer centered-sitemap-footer">
+        <div class="sitemap-footer-inner">
+            <div class="footer-monogram-lockup" aria-hidden="true">
+                <span>M</span>
+                <em class="footer-amp">&amp;</em>
+                <span>B</span>
+  <div class="hero-backdrop-typography" aria-hidden="true">
+            <span>MISS BALQIS</span>
+        </div>
+
+            </div>
+
+
+            <nav class="footer-sitemap-row" aria-label="Footer Site Map">
+                <span class="sitemap-heading">SITE MAP:</span>
+                <a href="index.html">HOME</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="biodata.html">ABOUT</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="education.html">EDUCATION</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="experience.html">EXPERIENCE</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="family.html">FAMILY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="gallery.html">GALLERY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="contact.html">CONTACT</a>
+            </nav>
+
+            <p class="footer-dates-line">
+                CREATED: 15 NOVEMBER 2026 &middot; LAST UPDATED: 30 NOVEMBER 2026 &middot; IMD 318 INDIVIDUAL PROJECT
+            </p>
+
+            <p class="footer-a11y-line">
+                ACCESSIBILITY SUPPORT: COMPATIBLE WITH SCREEN READERS &amp; W3C WAI GUIDELINES &middot; BEST VIEWED IN CHROME / EDGE (1920&times;1080)
+            </p>
+
+            <p class="footer-copyright-line">
+                &copy; 2026 NURQISTINA BALQIS BINTI SUHAIDI (2024254578) &middot; PERSONAL PORTFOLIO &amp; ARCHIVE
+            </p>
+
+            <a href="#top" class="back-to-top-link">BACK TO TOP &uarr;</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const langBtn = document.getElementById("btn-lang-toggle");
+            let lang = localStorage.getItem("siteLang") || "en";
+
+            function updatePageLanguage(selectedLang) {
+                lang = selectedLang;
+                localStorage.setItem("siteLang", lang);
+                document.documentElement.lang = lang === "bm" ? "ms" : "en";
+
+                document.querySelectorAll("[data-en][data-bm]").forEach((el) => {
+                    el.innerHTML = el.getAttribute(lang === "bm" ? "data-bm" : "data-en");
+                });
+
+                if (langBtn) {
+                    langBtn.textContent = lang === "bm" ? "EN" : "BM";
+                }
+            }
+
+            if (langBtn) {
+                langBtn.addEventListener("click", () => {
+                    updatePageLanguage(lang === "en" ? "bm" : "en");
+                });
+            }
+
+            updatePageLanguage(lang);
+        });
+    </script>
+</body>
+</html>

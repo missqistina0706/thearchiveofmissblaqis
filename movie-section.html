@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Nurqistina Balqis Binti Suhaidi">
+    <meta name="description" content="Movie & TV Shows Section — The Archive of Miss Balqis (IMD 318)">
+    <title>MOVIE &amp; TV SECTION | The Archive of Miss Balqis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================================================
+           MOVIE & TV SHOWS EDITORIAL REEL STYLES
+           ========================================================================== */
+        .movie-page-hero {
+            background: radial-gradient(circle at 50% 25%, var(--walnut-brown) 0%, var(--autumn-soil) 85%);
+            padding: 46px 32px 54px;
+            text-align: center;
+            border-bottom: 1px solid var(--gold-hairline);
+            position: relative;
+            z-index: 10;
+        }
+
+        .movie-page-hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+            letter-spacing: 3px;
+            color: var(--oat-milk);
+            margin-bottom: 10px;
+        }
+
+        .movie-page-hero p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 21px;
+            color: var(--oat-soft);
+            max-width: 660px;
+            margin: 0 auto 22px;
+        }
+
+        .back-biodata-pill {
+            display: inline-block;
+            text-decoration: none;
+            background-color: var(--oat-milk);
+            color: var(--autumn-soil);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 9px 20px;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .back-biodata-pill:hover {
+            background-color: var(--fall-moss);
+            color: var(--oat-milk);
+        }
+
+        /* Editorial Reel Container on Oat Milk */
+        .reel-board-section {
+            background-color: var(--oat-milk);
+            color: var(--autumn-soil);
+            padding: 58px 32px 76px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .reel-board-container {
+            max-width: 1260px;
+            margin: 0 auto;
+        }
+
+        /* Olive / Fall Moss Section Strip (Matching Reference Image) */
+        .reel-section-banner {
+            background-color: var(--fall-moss);
+            color: var(--oat-milk);
+            padding: 13px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--autumn-soil);
+            margin-bottom: 26px;
+            box-shadow: 0 8px 20px rgba(54, 42, 34, 0.14);
+        }
+
+        .reel-section-banner.tv-banner {
+            margin-top: 52px;
+        }
+
+        .reel-banner-title {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+        }
+
+        .reel-banner-tag {
+            font-size: 10.5px;
+            letter-spacing: 2.2px;
+            opacity: 0.92;
+            font-weight: 600;
+        }
+
+        /* 3-Column Card Grid */
+        .media-reel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* Individual Editorial Video Card */
+        .media-reel-card {
+            background-color: var(--autumn-soil);
+            border: 1.5px solid var(--oat-milk);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 26px rgba(54, 42, 34, 0.1);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+
+        .media-reel-card:hover {
+            border-color: var(--oat-milk);
+            box-shadow: 0 22px 42px rgba(54, 42, 34, 0.22);
+        }
+
+        .card-meta-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .rank-badge {
+            background-color: var(--oat-milk);
+            color: var(--autumn-soil);
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            padding: 5px 11px;
+            border-radius: 50px;
+        }
+
+        .genre-tag {
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            color: var(--oat-milk);
+            text-transform: uppercase;
+        }
+
+        /* Dark Video Stage */
+        .video-stage-box {
+            background-color: #16110D;
+            border: 2px solid var(--oat-milk);
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .video-stage-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background-color: #16110D;
+        }
+
+        .reel-item-title {
+            font-family: 'Cinzel', serif;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: var(--oat-milk);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .reel-item-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16.5px;
+            line-height: 1.45;
+            color: var( --oat-milk);
+            margin-bottom: 14px;
+            flex-grow: 1;
+        }
+
+        .video-path-pill {
+            background-color: var(--oat-soft);
+            border: 1px solid var(--dark-hairline);
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 10.5px;
+            color: var(--walnut-brown);
+            font-family: monospace;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 1024px) {
+            .media-reel-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .media-reel-grid {
+                grid-template-columns: 1fr;
+            }
+            .reel-section-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="luxury-3d-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Masthead Strip -->
+    <div class="top-masthead-strip">
+        <span>CHAPTER I &bull; FACTS ABOUT ME</span>
+        <span class="masthead-center">THE ARCHIVE OF MISS BALQIS</span>
+        <span>SCREEN &amp; CINEMA ARCHIVE</span>
+    </div>
+
+    <!-- Main Editorial Header -->
+    <header class="editorial-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-lockup" title="Return to Home">
+                <div class="monogram-seal-3d">
+                    <div class="seal-ring">
+                        <span>MB</span>
+                    </div>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-top">the archive</span>
+                    <span class="brand-bottom">of miss balqis</span>
+                </div>
+            </a>
+
+            <nav class="pill-nav" aria-label="Main Website Navigation">
+                <a href="index.html" class="nav-pill" data-en="HOME" data-bm="UTAMA">HOME</a>
+                <a href="biodata.html" class="nav-pill active" data-en="ABOUT ME" data-bm="BIODATA">BIO DATA</a>
+                <a href="experience.html" class="nav-pill" data-en="EXPERIENCE" data-bm="PENGALAMAN">EXPERIENCE</a>
+                <a href="education.html" class="nav-pill" data-en="EDUCATION" data-bm="PENDIDIKAN">EDUCATION</a>
+                <a href="family.html" class="nav-pill" data-en="FAMILY" data-bm="KELUARGA">FAMILY</a>
+                <a href="gallery.html" class="nav-pill" data-en="GALLERY" data-bm="GALERI">GALLERY</a>
+                <a href="contact.html" class="nav-pill" data-en="CONTACT" data-bm="HUBUNGI">CONTACT</a>
+            </nav>
+
+            <!-- Language Switcher (EN / BM) & Accessibility Controls -->
+            <div class="a11y-controls" role="group" aria-label="Language and Accessibility Controls">
+                <button type="button" id="btn-lang-toggle" class="a11y-btn lang-btn" title="Switch Language: English / Bahasa Melayu">BM</button>
+                <button type="button" id="btn-font-dec" class="a11y-btn" title="Decrease Font Size">A<sup>&minus;</sup></button>
+                <button type="button" id="btn-font-inc" class="a11y-btn" title="Increase Font Size">A<sup>+</sup></button>
+                <button type="button" id="btn-contrast" class="a11y-btn" title="Toggle High Contrast">&#9680;</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="movie-page-hero">
+        <h1 data-en="FAV MOVIES &amp; TV SHOWS" data-bm="FILEM &amp; RANCANGAN TV KEGEMARAN">FAV MOVIES &amp; TV SHOWS</h1>
+        <p data-en="&ldquo;Movies are like an expensive form of therapy.&rdquo;"
+           data-bm="&ldquo;Filem ibarat satu bentuk terapi yang mahal.&rdquo;">
+            &ldquo;Movies are like an expensive form of therapy.&rdquo;
+        </p>
+        <a href="biodata.html" class="back-biodata-pill" data-en="&larr; BACK TO BIO DATA" data-bm="&larr; KEMBALI KE BIODATA">&larr; BACK TO BIO DATA</a>
+    </section>
+
+    <!-- Main Video Reel Board -->
+    <section class="reel-board-section">
+        <div class="reel-board-container">
+
+            <!-- PART 1: TOP THREE FAV MOVIES -->
+            <div class="reel-section-banner">
+                <span class="reel-banner-title" data-en="TOP THREE FAV MOVIES" data-bm="3 FILEM KEGEMARAN UTAMA">TOP THREE FAV MOVIES</span>
+                <span class="reel-banner-tag" data-en="3D VIDEO REEL" data-bm="REEL VIDEO 3D">3D VIDEO REEL</span>
+            </div>
+
+            <div class="media-reel-grid">
+                <!-- Movie #01: White Chicks -->
+                <article class="media-reel-card tilt-3d" data-tilt>
+                    <div class="card-meta-top">
+                        <span class="rank-badge">#01 FAV MOVIE</span>
+                        <span class="genre-tag" data-en="COMEDY" data-bm="KOMEDI">COMEDY</span>
+                    </div>
+                    <div class="video-stage-box">
+                        <video controls preload="metadata" poster="white-chicks-cover.jpg">
+                            <source src="white-chicks.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <h2 class="reel-item-title">WHITE CHICKS</h2>
+                    <p class="reel-item-desc"
+                       data-en="Iconic comedy energy and non-stop laughs that never fail to lift my mood whenever I rewatch it."
+                       data-bm="Tenaga komedi ikonik dan gelak tawa tanpa henti yang sentiasa menceriakan hari saya setiap kali ditonton semula.">
+                        Iconic comedy energy and non-stop laughs that never fail to lift my mood whenever I rewatch it.
+                    </p>
+                    <div class="video-path-pill">Video file: media/white-chicks.mp4</div>
+                </article>
+
+        <!-- Movie #02: The Devil Wears Prada -->
+                <article class="media-reel-card tilt-3d" data-tilt>
+                    <div class="card-meta-top">
+                        <span class="rank-badge">#02 FAV MOVIE</span>
+                        <span class="genre-tag" data-en="FASHION / EDITORIAL" data-bm="FESYEN / EDITORIAL">FASHION / EDITORIAL</span>
+                    </div>
+                    <div class="video-stage-box">
+                        <video controls preload="metadata" poster="the-devil-wears-prada.jpg">
+                            <source src="the-devil-wears-prada.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <h2 class="reel-item-title">THE DEVIL WEARS PRADA</h2>
+                    <p class="reel-item-desc"
+                       data-en="High-fashion magazine aesthetics, sharp ambition, and timeless editorial inspiration."
+                       data-bm="Estetika majalah fesyen mewah, keazaman tajam, dan inspirasi editorial yang malar segar.">
+                        High-fashion magazine aesthetics, sharp ambition, and timeless editorial inspiration.
+                    </p>
+                    <div class="video-path-pill">Video file: media/the-devil-wears-prada.mp4</div>
+                </article>
+
+               <!-- Movie #03: Pitch Perfect -->
+                <article class="media-reel-card tilt-3d" data-tilt>
+                    <div class="card-meta-top">
+                        <span class="rank-badge">#03 FAV MOVIE</span>
+                        <span class="genre-tag" data-en="MUSICAL / COMEDY" data-bm="MUZIKAL / KOMEDI">MUSICAL / COMEDY</span>
+                    </div>
+                    <div class="video-stage-box">
+                        <video controls preload="metadata" poster="pitch-perfect-cover.jpg">
+                            <source src="pitch-perfect.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <h2 class="reel-item-title">PITCH PERFECT</h2>
+                    <p class="reel-item-desc"
+                       data-en="Upbeat a cappella performances, witty banter, and energetic musical moments that keep spirits high."
+                       data-bm="Persembahan a cappella yang ceria, jenaka pantas, dan momen muzikal bertenaga yang menaikkan semangat.">
+                        Upbeat a cappella performances, witty banter, and energetic musical moments that keep spirits high.
+                    </p>
+                    <div class="video-path-pill">Video file: media/pitch-perfect.mp4</div>
+                </article>
+            </div>
+
+            <!-- PART 2: FAV TV SHOWS -->
+            <div class="reel-section-banner tv-banner">
+                <span class="reel-banner-title" data-en="FAV TV SHOWS" data-bm="RANCANGAN TV KEGEMARAN">FAV TV SHOWS</span>
+                <span class="reel-banner-tag" data-en="SERIES &amp; K-DRAMA" data-bm="SIRI &amp; K-DRAMA">SERIES &amp; K-DRAMA</span>
+            </div>
+
+            <div class="media-reel-grid">
+                <!-- TV Show #01: The Residence -->
+                <article class="media-reel-card tilt-3d" data-tilt>
+                    <div class="card-meta-top">
+                        <span class="rank-badge">FAV TV SHOW</span>
+                        <span class="genre-tag" data-en="COMEDY-MURDER MYSTERY SERIES" data-bm="SIRI MISTERI">MYSTERY SERIES</span>
+                    </div>
+                    <div class="video-stage-box">
+                       <video controls preload="metadata" poster="the-residence-cover.jpg">
+                            <source src="the-residence.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <h2 class="reel-item-title">THE RESIDENCE</h2>
+                    <p class="reel-item-desc"
+                       data-en="murder-mystery comedy about eccentric detective Cordelia Cupp investigating the murder of the White House Chief Usher during a chaotic state dinner, where all 157 guests and staff members are suspects."
+                       data-bm="mengisahkan detektif eksentrik Cordelia Cupp yang menyiasat pembunuhan Ketua Pengiring Rumah Putih semasa majlis makan malam negara yang huru-hara, di mana kesemua 157 tetamu dan kakitangan menjadi suspek.">
+                        Witty whodunit intrigue set behind grand halls, quirky characters, and sharp clues.
+                    </p>
+                    <div class="video-path-pill">Video file: media/the-residence.mp4</div>
+                </article>
+
+                <!-- TV Show #02: The Good Doctor -->
+                <article class="media-reel-card tilt-3d" data-tilt>
+                    <div class="card-meta-top">
+                        <span class="rank-badge">FAV TV SHOW</span>
+                        <span class="genre-tag" data-en="MEDICAL DRAMA" data-bm="DRAMA PERUBATAN">MEDICAL DRAMA</span>
+                    </div>
+                    <div class="video-stage-box">
+                       <video controls preload="metadata" poster="the-good-doctor-cover.jpg">
+                            <source src="the-good-doctor.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <h2 class="reel-item-title">THE GOOD DOCTOR</h2>
+                    <p class="reel-item-desc"
+                       data-en="Heartfelt hospital cases, extraordinary diagnostic insight, and inspiring resilience."
+                       data-bm="Kisah kes hospital yang menyentuh hati, ketajaman analisis perubatan, dan semangat juang yang tinggi.">
+                        Heartfelt hospital cases, extraordinary diagnostic insight, and inspiring resilience.
+                    </p>
+                    <div class="video-path-pill">Video file: media/the-good-doctor.mp4</div>
+                </article>
+
+                <!-- TV Show #03: Happiness (Korean TV Shows) -->
+                <article class="media-reel-card tilt-3d" data-tilt>
+                    <div class="card-meta-top">
+                        <span class="rank-badge">FAV TV SHOW</span>
+                        <span class="genre-tag" data-en="KOREAN TV SHOW" data-bm="DRAMA KOREA">KOREAN TV SHOW</span>
+                    </div>
+                    <div class="video-stage-box">
+                        <video controls preload="metadata" poster="happiness-cover.jpg">
+                            <source src="happiness.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <h2 class="reel-item-title">HAPPINESS</h2>
+                    <p class="reel-item-desc"
+                       data-en="Tense quarantine survival thrillers paired with strong chemistry and human nature themes."
+                       data-bm="Debaran survival kuarantin yang mendebarkan digabungkan dengan keserasian watak dan nilai kemanusiaan.">
+                        Tense quarantine survival thrillers paired with strong chemistry and human nature themes.
+                    </p>
+                    <div class="video-path-pill">Video file: media/happiness.mp4</div>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+      <!-- Centered Site Map Footer -->
+     <footer class="luxury-footer centered-sitemap-footer">
+        <div class="sitemap-footer-inner">
+            <div class="footer-monogram-lockup" aria-hidden="true">
+                <span>M</span>
+                <em class="footer-amp">&amp;</em>
+                <span>B</span>
+  <div class="hero-backdrop-typography" aria-hidden="true">
+            <span>MISS BALQIS</span>
+        </div>
+
+            </div>
+
+
+            <nav class="footer-sitemap-row" aria-label="Footer Site Map">
+                <span class="sitemap-heading">SITE MAP:</span>
+                <a href="index.html">HOME</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="biodata.html">ABOUT</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="education.html">EDUCATION</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="experience.html">EXPERIENCE</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="family.html">FAMILY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="gallery.html">GALLERY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="contact.html">CONTACT</a>
+            </nav>
+
+            <p class="footer-dates-line">
+                CREATED: 15 NOVEMBER 2026 &middot; LAST UPDATED: 30 NOVEMBER 2026 &middot; IMD 318 INDIVIDUAL PROJECT
+            </p>
+
+            <p class="footer-a11y-line">
+                ACCESSIBILITY SUPPORT: COMPATIBLE WITH SCREEN READERS &amp; W3C WAI GUIDELINES &middot; BEST VIEWED IN CHROME / EDGE (1920&times;1080)
+            </p>
+
+            <p class="footer-copyright-line">
+                &copy; 2026 NURQISTINA BALQIS BINTI SUHAIDI (2024254578) &middot; PERSONAL PORTFOLIO &amp; ARCHIVE
+            </p>
+
+            <a href="#top" class="back-to-top-link">BACK TO TOP &uarr;</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const langBtn = document.getElementById("btn-lang-toggle");
+            let lang = localStorage.getItem("siteLang") || "en";
+
+            function updatePageLanguage(selectedLang) {
+                lang = selectedLang;
+                localStorage.setItem("siteLang", lang);
+                document.documentElement.lang = lang === "bm" ? "ms" : "en";
+
+                document.querySelectorAll("[data-en][data-bm]").forEach((el) => {
+                    el.innerHTML = el.getAttribute(lang === "bm" ? "data-bm" : "data-en");
+                });
+
+                if (langBtn) {
+                    langBtn.textContent = lang === "bm" ? "EN" : "BM";
+                }
+            }
+
+            if (langBtn) {
+                langBtn.addEventListener("click", () => {
+                    updatePageLanguage(lang === "en" ? "bm" : "en");
+                });
+            }
+
+            updatePageLanguage(lang);
+        });
+    </script>
+</body>
+</html>
