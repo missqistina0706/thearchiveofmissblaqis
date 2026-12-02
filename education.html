@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Nurqistina Balqis Binti Suhaidi">
+    <meta name="description" content="Chapter III: Education Milestones, Achievements & 3D School Map of Miss Balqis (IMD 318)">
+    <title>EDUCATION | The Archive of Miss Balqis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .semester-overview-layout {
+            display: grid;
+            grid-template-columns: 1fr 250px;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .semester-institution-side {
+            background-color: var(--oat-soft, #f5efe6);
+            border: 1px solid rgba(83, 63, 45, 0.25);
+            border-radius: 12px;
+            padding: 18px 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .semester-institution-side img {
+            max-width: 115px;
+            max-height: 82px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .semester-inst-title {
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--autumn-soil, #362a22);
+        }
+
+        .semester-campus-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--walnut-brown, #533f2d);
+        }
+
+        .semester-map-ext-link {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background-color: var(--autumn-soil, #362a22);
+            color: var(--oat-milk, #fff8e6);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .semester-map-ext-link:hover {
+            background-color: var(--fall-moss, #676338);
+            transform: translateY(-1px);
+        }
+
+        .academic-profile-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .academic-profile-table thead th {
+            text-align: left;
+            padding: 10px 12px;
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 1.8px;
+            border-bottom: 1.5px solid rgba(83, 63, 45, 0.3);
+        }
+
+        .academic-profile-table thead th:last-child {
+            text-align: center;
+        }
+
+        .academic-profile-table tbody th,
+        .academic-profile-table tbody td {
+            border: 1px solid rgba(83, 63, 45, 0.16);
+            padding: 11px 12px;
+            vertical-align: middle;
+        }
+
+        .uitm-right-col-cell {
+            width: 240px;
+            text-align: center;
+            background-color: var(--oat-soft, #f5efe6);
+        }
+
+        .uitm-right-col-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 6px;
+        }
+
+        .uitm-right-col-box img {
+            max-width: 115px;
+            max-height: 82px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .semester-polaroid-right {
+            margin: 0 auto;
+            transform: rotate(2.5deg);
+            transition: transform 0.25s ease;
+        }
+
+        .semester-polaroid-right:hover {
+            transform: rotate(0deg) translateY(-3px);
+        }
+
+        .map-3d-board {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease;
+        }
+
+        .school-pin-btn.active {
+            background-color: var(--fall-moss, #676338);
+            color: var(--oat-milk, #fff8e6);
+            border-color: var(--oat-milk, #fff8e6);
+            transform: translateY(-4px);
+        }
+
+        @media (max-width: 768px) {
+            .semester-overview-layout {
+                grid-template-columns: 1fr;
+            }
+            .uitm-right-col-cell {
+                display: block;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <!-- Top Masthead Strip -->
+    <div class="top-masthead-strip">
+        <span>CHAPTER III &bull; ACADEMIC CHRONICLE</span>
+        <span class="masthead-center">THE ARCHIVE OF MISS BALQIS</span>
+        <span>IMD 318 &bull; EDUCATION ARCHIVE</span>
+    </div>
+
+    <!-- Main Editorial Header -->
+    <header class="editorial-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-lockup" title="Return to Home">
+                <div class="monogram-seal-3d">
+                    <div class="seal-ring">
+                        <span>MB</span>
+                    </div>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-top">the archive</span>
+                    <span class="brand-bottom">of miss balqis</span>
+                </div>
+            </a>
+
+            <nav class="pill-nav" aria-label="Main Website Navigation">
+                <a href="index.html" class="nav-pill" data-en="HOME" data-bm="UTAMA">HOME</a>
+                <a href="biodata.html" class="nav-pill" data-en="ABOUT ME" data-bm="BIODATA">BIO DATA</a>
+                <a href="experience.html" class="nav-pill" data-en="EXPERIENCE" data-bm="PENGALAMAN">EXPERIENCE</a>
+                <a href="education.html" class="nav-pill active" data-en="EDUCATION" data-bm="PENDIDIKAN">EDUCATION</a>
+                <a href="family.html" class="nav-pill" data-en="FAMILY" data-bm="KELUARGA">FAMILY</a>
+                <a href="gallery.html" class="nav-pill" data-en="GALLERY" data-bm="GALERI">GALLERY</a>
+                <a href="contact.html" class="nav-pill" data-en="CONTACT" data-bm="HUBUNGI">CONTACT</a>
+            </nav>
+
+            <!-- Language Switcher (EN / BM) & Accessibility Controls -->
+            <div class="a11y-controls" role="group" aria-label="Language and Accessibility Controls">
+                <button type="button" id="btn-lang-toggle" class="a11y-btn lang-btn" title="Switch Language: English / Bahasa Melayu">BM</button>
+                <button type="button" id="btn-font-dec" class="a11y-btn" title="Decrease Font Size">A<sup>&minus;</sup></button>
+                <button type="button" id="btn-font-inc" class="a11y-btn" title="Increase Font Size">A<sup>+</sup></button>
+                <button type="button" id="btn-contrast" class="a11y-btn" title="Toggle High Contrast">&#9680;</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="edu-page-hero">
+        <h1 data-en="EDUCATION &amp; MILESTONES" data-bm="PENDIDIKAN &amp; PENCAPAIAN">EDUCATION &amp; MILESTONES</h1>
+        <p data-en="&ldquo;From primary foundations in Shah Alam to Diploma in Information Management at UiTM Segamat.&rdquo;"
+           data-bm="&ldquo;Daripada asas pendidikan rendah di Shah Alam hingga Diploma Pengurusan Maklumat di UiTM Segamat.&rdquo;">
+            &ldquo;From primary foundations in Shah Alam to Diploma in Information Management at UiTM Segamat.&rdquo;
+        </p>
+        <div class="edu-jump-pills">
+            <a href="#sec-current-profile" class="edu-pill-link" data-en="A. ACADEMIC PROFILE" data-bm="A. PROFIL AKADEMIK">A. ACADEMIC PROFILE</a>
+            <a href="#sec-edu-milestones" class="edu-pill-link" data-en="B. MILESTONES" data-bm="B. GARIS MASA">B. MILESTONES</a>
+            <a href="#sec-achievements-certs" class="edu-pill-link" data-en="C &amp; D. ACHIEVEMENTS &amp; CERTS" data-bm="C &amp; D. PENCAPAIAN &amp; SIJIL">C &amp; D. ACHIEVEMENTS &amp; CERTS</a>
+            <a href="#sec-3d-map" class="edu-pill-link" data-en="E. 3D SCHOOL MAP" data-bm="E. PETA SEKOLAH 3D">E. 3D SCHOOL MAP</a>
+        </div>
+    </section>
+
+    <!-- LIGHT EDITORIAL SPREAD: A, B, C, D -->
+    <section class="edu-spread-light">
+        <div class="edu-container">
+
+            <!-- A) CURRENT ACADEMIC PROFILE -->
+            <div id="sec-current-profile" class="edu-section-bar">
+                <span class="edu-bar-title" data-en="A) CURRENT ACADEMIC PROFILE" data-bm="A) PROFIL AKADEMIK SEMASA">A) CURRENT ACADEMIC PROFILE</span>
+                <span class="edu-bar-tag" data-en="PART 5 &bull; UITM SEGAMAT" data-bm="BAHAGIAN 5 &bull; UITM SEGAMAT">PART 5 &bull; UITM SEGAMAT</span>
+            </div>
+
+            <article class="academic-profile-card tilt-3d" data-tilt>
+                <div class="academic-profile-top">
+                    <h2 data-en="CURRENT SEMESTER OVERVIEW" data-bm="RINGKASAN SEMESTER SEMASA">CURRENT SEMESTER OVERVIEW</h2>
+                    <span class="cgpa-highlight-chip">CGPA: 3.84 &bull; GRAD. 2027</span>
+                </div>
+
+                <div class="semester-overview-layout">
+                    <table class="academic-profile-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-en="ACADEMIC ITEM" data-bm="ITEM AKADEMIK">ACADEMIC ITEM</th>
+                                <th scope="col" data-en="DETAILS" data-bm="BUTIRAN">DETAILS</th>
+                                <th scope="col" data-en="CURRENT INSTITUTION" data-bm="INSTITUSI SEMASA">CURRENT INSTITUTION</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th data-en="CURRENT EDUCATION LEVEL" data-bm="TAHAP PENDIDIKAN SEMASA">CURRENT EDUCATION LEVEL</th>
+                                <td data-en="Semester 5 of Diploma of Information Management" data-bm="Semester 5 Diploma Pengurusan Maklumat">Semester 5 of Diploma of Information Management</td>
+                                <td rowspan="7" class="uitm-right-col-cell" aria-label="UiTM Cawangan Johor Logo and Campus Segamat Map">
+                                    <div class="uitm-right-col-box">
+                                        <img src="uitm-johor-logo.png"
+                                             onerror="this.style.display='none'"
+                                             alt="Logo UiTM Cawangan Johor">
+                                        <div class="semester-inst-title">UiTM Cawangan Johor</div>
+                                        <div class="semester-campus-sub">Campus Segamat</div>
+                                        <a href="https://www.google.com/maps/search/?api=1&query=UiTM+Cawangan+Johor+Kampus+Segamat"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="semester-map-ext-link"
+                                           data-en="CAMPUS MAP &nearr;"
+                                           data-bm="PETA KAMPUS &nearr;">
+                                            CAMPUS MAP &nearr;
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th data-en="CURRENT INSTITUTION" data-bm="INSTITUSI SEMASA">CURRENT INSTITUTION</th>
+                                <td>&#128205; UiTM Johor, Kampus Segamat</td>
+                            </tr>
+                            <tr>
+                                <th data-en="PROGRAMME NAME" data-bm="NAMA PROGRAM">PROGRAMME NAME</th>
+                                <td data-en="&#128218; Diploma of Information Management" data-bm="&#128218; Diploma Pengurusan Maklumat">&#128218; Diploma of Information Management</td>
+                            </tr>
+                            <tr>
+                                <th data-en="FACULTY NAME" data-bm="NAMA FAKULTI">FACULTY NAME</th>
+                                <td data-en="&#127979; Faculty of Information Science" data-bm="&#127979; Fakulti Sains Maklumat">&#127979; Faculty of Information Science</td>
+                            </tr>
+                            <tr>
+                                <th data-en="CAMPUS" data-bm="KAMPUS">CAMPUS</th>
+                                <td>&#128205; Segamat</td>
+                            </tr>
+                            <tr>
+                                <th data-en="CURRENT SEMESTER / PART" data-bm="SEMESTER / BAHAGIAN SEMASA">CURRENT SEMESTER / PART</th>
+                                <td>Part 5</td>
+                            </tr>
+                            <tr>
+                                <th data-en="EXPECTED GRADUATION YEAR" data-bm="TAHUN JANGKAAN TAMAT">EXPECTED GRADUATION YEAR</th>
+                                <td>2027</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <aside class="semester-institution-side" aria-label="Current Semester Polaroid Photo">
+                        <div class="edu-polaroid semester-polaroid-right">
+                            <img src="edu-semester-polaroid.jfif"
+                                 onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=500&q=80'"
+                                 alt="Semester 5 UiTM Cawangan Johor Campus Segamat">
+                            <div class="edu-polaroid-cap"
+                                 data-en="Semester 5 &bull; UiTM Segamat"
+                                 data-bm="Semester 5 &bull; UiTM Segamat">
+                                Semester 5 &bull; UiTM Segamat
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </article>
+
+            <!-- B) EDUCATION BACKGROUND (MILESTONE DESIGN + BUNCH OF POLAROID PICTURES) -->
+            <div id="sec-edu-milestones" class="edu-section-bar spaced">
+                <span class="edu-bar-title" data-en="B) EDUCATION BACKGROUND &bull; MILESTONES" data-bm="B) LATAR BELAKANG PENDIDIKAN &bull; MILESTONE">B) EDUCATION BACKGROUND &bull; MILESTONES</span>
+                <span class="edu-bar-tag" data-en="2013 &ndash; 2027" data-bm="2013 &ndash; 2027">2013 &ndash; 2027</span>
+            </div>
+
+            <div class="milestone-track">
+                <!-- Milestone i) Primary School -->
+                <article class="milestone-entry tilt-3d" data-tilt>
+                    <span class="milestone-dot">I</span>
+                    <div class="milestone-grid-inner">
+                        <div>
+                            <span class="milestone-badge" data-en="MILESTONE i &bull; PRIMARY SCHOOL" data-bm="MILESTONE i &bull; SEKOLAH RENDAH">MILESTONE i &bull; PRIMARY SCHOOL</span>
+                            <h3 class="milestone-title" data-en="Primary School Foundations" data-bm="Asas Pendidikan Rendah">Primary School Foundations</h3>
+
+                            <div class="sub-school-block">
+                                <strong>SK SUBANG BESTARI</strong><br>
+                                <span data-en="YEAR: 2013–2018 &bull; UPSR: 4A 2B" data-bm="TAHUN: 2013–2018 &bull; UPSR: 4A 2B">YEAR: 2013–2018 &bull; UPSR: 4A 2B</span>
+                            </div>
+
+                            <div class="sub-school-block">
+                                <strong>AS-SAKINAH</strong><br>
+                                <span data-en="YEAR: 2015–2018 &bull; UPKK: JAYYID JIDDAN &bull; PSRA: MUMTAZ"
+                                      data-bm="TAHUN: 2015–2018 &bull; UPKK: JAYYID JIDDAN &bull; PSRA: MUMTAZ">
+                                    YEAR: 2015–2018 &bull; UPKK: JAYYID JIDDAN &bull; PSRA: MUMTAZ
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="edu-polaroid-bunch">
+                            <div class="edu-polaroid">
+                                <img src="edu-primary-1.jpeg"
+                                     onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=500&q=80'"
+                                     alt="SK Subang Bestari Primary Years">
+                                <div class="edu-polaroid-cap">Little Beginnings</div>
+                            </div>
+                            <div class="edu-polaroid">
+                                <img src="edu-primary-2.jpeg"
+                                     onerror="this.src='https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=500&q=80'"
+                                     alt="UPSR 4A 2B Milestone">
+                                <div class="edu-polaroid-cap">Last Year of My Primary School</div>
+                            </div>
+                            <div class="edu-polaroid">
+                                <img src="edu-primary-3.jpeg"
+                                     onerror="this.src='https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?auto=format&fit=crop&w=500&q=80'"
+                                     alt="As-Sakinah UPKK & PSRA">
+                                <div class="edu-polaroid-cap">Memories That Stay</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Milestone ii) Secondary School -->
+                <article class="milestone-entry tilt-3d" data-tilt>
+                    <span class="milestone-dot">II</span>
+                    <div class="milestone-grid-inner">
+                        <div>
+                            <span class="milestone-badge" data-en="MILESTONE ii &bull; SECONDARY SCHOOL" data-bm="MILESTONE ii &bull; SEKOLAH MENENGAH">MILESTONE ii &bull; SECONDARY SCHOOL</span>
+                            <h3 class="milestone-title">SMK SUBANG BESTARI</h3>
+
+                            <div class="sub-school-block">
+                                <span data-en="<strong>YEAR:</strong> 2019–2024" data-bm="<strong>TAHUN:</strong> 2019–2024"><strong>YEAR:</strong> 2019–2024</span><br>
+                                <span data-en="<strong>SPM:</strong> 4A, 2B, 2C, 1D" data-bm="<strong>SPM:</strong> 4A, 2B, 2C, 1D"><strong>SPM:</strong> 4A, 2B, 2C, 1D</span><br>
+                                <span data-en="<strong>COURSE:</strong> SCIENCE COMPUTER" data-bm="<strong>ALIRAN / KURSUS:</strong> SAINS KOMPUTER"><strong>COURSE:</strong> SCIENCE COMPUTER</span>
+                            </div>
+                        </div>
+
+                        <div class="edu-polaroid-bunch">
+                            <div class="edu-polaroid">
+                                <img src="edu-sec-1.jpeg"
+                                     onerror="this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=500&q=80'"
+                                     alt="SMK Subang Bestari Campus">
+                                <div class="edu-polaroid-cap">5 Aurora - Together, We Made It</div>
+                            </div>
+                            <div class="edu-polaroid">
+                                <img src="edu-sec-2.jpeg"
+                                     onerror="this.src='https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&q=80'"
+                                     alt="Science Computer Studies">
+                                <div class="edu-polaroid-cap">SPM Results Day</div>
+                            </div>
+                            <div class="edu-polaroid">
+                                <img src="edu-sec-3.jpeg"
+                                     onerror="this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500&q=80'"
+                                     alt="SPM Memories">
+                                <div class="edu-polaroid-cap">High School Graduation Day</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Milestone iii) Diploma -->
+                <article class="milestone-entry tilt-3d" data-tilt>
+                    <span class="milestone-dot">III</span>
+                    <div class="milestone-grid-inner">
+                        <div>
+                            <span class="milestone-badge" data-en="MILESTONE iii &bull; DIPLOMA" data-bm="MILESTONE iii &bull; DIPLOMA">MILESTONE iii &bull; DIPLOMA</span>
+                            <h3 class="milestone-title">UITM CAWANGAN JOHOR &bull; CAMPUS: SEGAMAT</h3>
+
+                            <div class="sub-school-block">
+                                <span data-en="<strong>PROGRAMME:</strong> Diploma in Information Management" data-bm="<strong>PROGRAM:</strong> Diploma Pengurusan Maklumat"><strong>PROGRAMME:</strong> Diploma in Information Management</span><br>
+                                <strong>CLASS:</strong> JSI 110 5C<br>
+                                <span data-en="<strong>YEAR:</strong> 2024–2027" data-bm="<strong>TAHUN:</strong> 2024–2027"><strong>YEAR:</strong> 2024–2027</span><br>
+                                <strong>CGPA:</strong> 3.84
+                            </div>
+                        </div>
+
+                        <div class="edu-polaroid-bunch">
+                            <div class="edu-polaroid">
+                                <img src="edu-dip-1.jpeg"
+                                     onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=500&q=80'"
+                                     alt="UiTM Segamat Journey">
+                                <div class="edu-polaroid-cap">Si Bising Girls</div>
+                            </div>
+                            <div class="edu-polaroid">
+                                <img src="edu-dip-2.jpeg"
+                                     onerror="this.src='https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=500&q=80'"
+                                     alt="Class JSI 110 5C">
+                                <div class="edu-polaroid-cap">JSI 110 5C</div>
+                            </div>
+                            <div class="edu-polaroid">
+                                <img src="edu-dip-3.jpeg"
+                                     onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=500&q=80'"
+                                     alt="CGPA 3.84 Milestone">
+                                <div class="edu-polaroid-cap">A Moment of Academic Pride</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- C) ACADEMIC ACHIEVEMENTS & D) CERTIFICATIONS & WORKSHOPS -->
+            <div id="sec-achievements-certs" class="edu-section-bar spaced">
+                <span class="edu-bar-title" data-en="C &amp; D) ACHIEVEMENTS, RECOGNITION &amp; CERTIFICATIONS" data-bm="C &amp; D) PENCAPAIAN, PENGIKTIRAFAN &amp; SIJIL">C &amp; D) ACHIEVEMENTS, RECOGNITION &amp; CERTIFICATIONS</span>
+                <span class="edu-bar-tag" data-en="ACADEMIC &amp; WORKSHOP RECORDS" data-bm="REKOD AKADEMIK &amp; BENGKEL">ACADEMIC &amp; WORKSHOP RECORDS</span>
+            </div>
+
+            <div class="two-col-cards">
+                <!-- C) Academic Achievements & Recognition -->
+                <article class="edu-list-card tilt-3d" data-tilt>
+                    <span class="milestone-badge">C) ACHIEVEMENTS</span>
+                    <h3 data-en="Academic Achievements &amp; Recognition" data-bm="Pencapaian Akademik &amp; Pengiktirafan">Academic Achievements &amp; Recognition</h3>
+                    <ul class="edu-styled-list">
+                        <li data-en="Dean&rsquo;s List Award" data-bm="Anugerah Dekan">Dean&rsquo;s List Award</li>
+                        <li data-en="Academic competitions" data-bm="Pertandingan akademik">Academic competitions</li>
+                        <li data-en="Certificates of participation" data-bm="Sijil penyertaan">Certificates of participation</li>
+                        <li data-en="Faculty recognition" data-bm="Pengiktirafan fakulti">Faculty recognition</li>
+                        <li data-en="Outstanding group projects" data-bm="Projek berkumpulan cemerlang">Outstanding group projects</li>
+                    </ul>
+                </article>
+
+                <!-- D) Certifications & Workshops -->
+                <article class="edu-list-card tilt-3d" data-tilt>
+                    <span class="milestone-badge">D) CERTIFICATIONS</span>
+                    <h3 data-en="Certifications &amp; Workshops" data-bm="Persijilan &amp; Bengkel">Certifications &amp; Workshops</h3>
+                    <ul class="edu-styled-list">
+                        <li data-en="Faculty Programme" data-bm="Program Fakulti">Faculty Programme</li>
+                        <li data-en="Outreach Programme of Information Agencies" data-bm="Program Outreach Agensi Maklumat">Outreach Programme of Information Agencies</li>
+                        <li data-en="Workshops Attended" data-bm="Bengkel yang Dihadiri">Workshops Attended</li>
+                        <li data-en="Webinars and seminars" data-bm="Webinar dan seminar">Webinars and seminars</li>
+                        <li data-en="Online course" data-bm="Kursus dalam talian">Online course</li>
+                    </ul>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- E) 3D INTERACTIVE SCHOOL MAP -->
+    <section id="sec-3d-map" class="map-3d-section">
+        <div class="map-3d-header">
+            <div>
+                <span class="folio-label light" data-en="SPATIAL ARCHIVE &bull; INTERACTIVE" data-bm="ARKIB LOKASI &bull; INTERAKTIF">SPATIAL ARCHIVE &bull; INTERACTIVE</span>
+                <h2 data-en="E) 3D INTERACTIVE SCHOOL MAP" data-bm="E) PETA SEKOLAH INTERAKTIF 3D">E) 3D INTERACTIVE SCHOOL MAP</h2>
+            </div>
+            <p data-en="Move your cursor over the 3D map board and click any institution pin to inspect details."
+               data-bm="Gerakkan kursor pada papan peta 3D dan klik mana-mana pin institusi untuk melihat butiran.">
+                Move your cursor over the 3D map board and click any institution pin to inspect details.
+            </p>
+        </div>
+
+        <div class="map-3d-layout">
+            <!-- Interactive 3D Map Board -->
+            <div class="interactive-3d-map-stage">
+                <div id="school-3d-board" class="map-3d-board">
+                    <div class="map-board-topbar">
+                        <span>3D CAMPUS TOPOGRAPHY</span>
+                        <span id="active-pin-indicator">SELECTED: UITM SEGAMAT</span>
+                    </div>
+
+                    <div class="map-pins-row">
+                        <button type="button" class="school-pin-btn" data-school="sksb">
+                            <span class="pin-emoji-icon">&#128205;</span>
+                            <span class="pin-school-name">SK Subang Bestari</span>
+                            <span class="pin-school-area">Shah Alam, Selangor</span>
+                        </button>
+
+                        <button type="button" class="school-pin-btn" data-school="smksb">
+                            <span class="pin-emoji-icon">&#128205;</span>
+                            <span class="pin-school-name">SMK Subang Bestari</span>
+                            <span class="pin-school-area">Shah Alam, Selangor</span>
+                        </button>
+
+                        <button type="button" class="school-pin-btn active" data-school="uitm">
+                            <span class="pin-emoji-icon">&#128205;</span>
+                            <span class="pin-school-name">UiTM Segamat</span>
+                            <span class="pin-school-area">Segamat, Johor</span>
+                        </button>
+                    </div>
+
+                    <div class="map-3d-tip" data-en="TIP: HOVER TO TILT 3D &bull; CLICK A PIN TO FOCUS" data-bm="TIP: GERAK KURSOR UNTUK TILT 3D &bull; KLIK PIN">
+                        TIP: HOVER TO TILT 3D &bull; CLICK A PIN TO FOCUS
+                    </div>
+                </div>
+            </div>
+
+            <!-- School Inspector Card -->
+            <aside class="map-inspector-card" aria-live="polite">
+                <span id="insp-badge" class="inspector-badge">CURRENT INSTITUTION</span>
+                <h3 id="insp-title" class="inspector-title">UiTM Segamat (UiTM Cawangan Johor)</h3>
+                <div id="insp-coords" class="inspector-coords">&#128205; 2.5236&deg; N, 102.8256&deg; E &bull; Segamat, Johor</div>
+                <p id="insp-desc" class="inspector-desc">
+                    Home to my Diploma in Information Management (JSI 110 5C) under the Faculty of Information Science.
+                </p>
+
+                <table class="inspector-meta-table">
+                    <tbody>
+                        <tr>
+                            <th data-en="PERIOD" data-bm="TEMPOH">PERIOD</th>
+                            <td id="insp-period">2024 &ndash; 2027 (Part 5)</td>
+                        </tr>
+                        <tr>
+                            <th data-en="HIGHLIGHT" data-bm="PENCAPAIAN">HIGHLIGHT</th>
+                            <td id="insp-highlight">CGPA 3.84 &bull; Information Management</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <a id="insp-gmap-link"
+                   href="https://www.google.com/maps/search/?api=1&query=UiTM+Cawangan+Johor+Kampus+Segamat"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="maps-external-btn"
+                   data-en="OPEN IN GOOGLE MAPS &rarr;"
+                   data-bm="BUKA DI GOOGLE MAPS &rarr;">
+                    OPEN IN GOOGLE MAPS &rarr;
+                </a>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Centered Site Map Footer -->
+       <footer class="luxury-footer centered-sitemap-footer">
+        <div class="sitemap-footer-inner">
+            <div class="footer-monogram-lockup" aria-hidden="true">
+                <span>M</span>
+                <em class="footer-amp">&amp;</em>
+                <span>B</span>
+  <div class="hero-backdrop-typography" aria-hidden="true">
+            <span>MISS BALQIS</span>
+        </div>
+
+            </div>
+
+            <nav class="footer-sitemap-row" aria-label="Footer Site Map">
+                <span class="sitemap-heading">SITE MAP:</span>
+                <a href="index.html">HOME</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="biodata.html">ABOUT</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="education.html">EDUCATION</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="experience.html">EXPERIENCE</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="family.html">FAMILY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="gallery.html">GALLERY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="contact.html">CONTACT</a>
+            </nav>
+
+            <p class="footer-dates-line">
+                CREATED: 15 NOVEMBER 2026 &middot; LAST UPDATED: 30 NOVEMBER 2026 &middot; IMD 318 INDIVIDUAL PROJECT
+            </p>
+
+            <p class="footer-a11y-line">
+                ACCESSIBILITY SUPPORT: COMPATIBLE WITH SCREEN READERS &amp; W3C WAI GUIDELINES &middot; BEST VIEWED IN CHROME / EDGE (1920&times;1080)
+            </p>
+
+            <p class="footer-copyright-line">
+                &copy; 2026 NURQISTINA BALQIS BINTI SUHAIDI (2024254578) &middot; PERSONAL PORTFOLIO &amp; ARCHIVE
+            </p>
+
+            <a href="#top" class="back-to-top-link">BACK TO TOP &uarr;</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const langBtn = document.getElementById("btn-lang-toggle");
+            let lang = localStorage.getItem("siteLang") || "en";
+
+            const schoolDetails = {
+                sksb: {
+                    indicator: {
+                        en: "SELECTED: SK SUBANG BESTARI",
+                        bm: "DIPILIH: SK SUBANG BESTARI"
+                    },
+                    badge: {
+                        en: "PRIMARY SCHOOL",
+                        bm: "SEKOLAH RENDAH"
+                    },
+                    title: {
+                        en: "SK Subang Bestari",
+                        bm: "SK Subang Bestari"
+                    },
+                    coords: "&#128205; 3.1642&deg; N, 101.5476&deg; E &bull; Shah Alam, Selangor",
+                    desc: {
+                        en: "Primary school foundations in Shah Alam (2013–2018) with UPSR 4A 2B and As-Sakinah UPKK & PSRA milestones.",
+                        bm: "Asas pendidikan rendah di Shah Alam (2013–2018) dengan keputusan UPSR 4A 2B serta pencapaian UPKK & PSRA di As-Sakinah."
+                    },
+                    period: {
+                        en: "2013 – 2018 (Primary)",
+                        bm: "2013 – 2018 (Sekolah Rendah)"
+                    },
+                    highlight: {
+                        en: "UPSR 4A 2B &bull; Jayyid Jiddan &amp; Mumtaz",
+                        bm: "UPSR 4A 2B &bull; Jayyid Jiddan &amp; Mumtaz"
+                    },
+                    mapUrl: "https://www.google.com/maps/search/?api=1&query=SK+Subang+Bestari+Shah+Alam"
+                },
+                smksb: {
+                    indicator: {
+                        en: "SELECTED: SMK SUBANG BESTARI",
+                        bm: "DIPILIH: SMK SUBANG BESTARI"
+                    },
+                    badge: {
+                        en: "SECONDARY SCHOOL",
+                        bm: "SEKOLAH MENENGAH"
+                    },
+                    title: {
+                        en: "SMK Subang Bestari",
+                        bm: "SMK Subang Bestari"
+                    },
+                    coords: "&#128205; 3.1661&deg; N, 101.5458&deg; E &bull; Shah Alam, Selangor",
+                    desc: {
+                        en: "Secondary school journey in Science Computer (2019–2024), building technical curiosity and SPM results of 4A, 2B, 2C, 1D.",
+                        bm: "Pengajian menengah dalam aliran Sains Komputer (2019–2024) dengan keputusan SPM 4A, 2B, 2C, 1D."
+                    },
+                    period: {
+                        en: "2019 – 2024 (Secondary)",
+                        bm: "2019 – 2024 (Sekolah Menengah)"
+                    },
+                    highlight: {
+                        en: "SPM 4A, 2B, 2C, 1D &bull; Science Computer",
+                        bm: "SPM 4A, 2B, 2C, 1D &bull; Sains Komputer"
+                    },
+                    mapUrl: "https://www.google.com/maps/search/?api=1&query=SMK+Subang+Bestari+Shah+Alam"
+                },
+                uitm: {
+                    indicator: {
+                        en: "SELECTED: UITM SEGAMAT",
+                        bm: "DIPILIH: UITM SEGAMAT"
+                    },
+                    badge: {
+                        en: "CURRENT INSTITUTION",
+                        bm: "INSTITUSI SEMASA"
+                    },
+                    title: {
+                        en: "UiTM Segamat (UiTM Cawangan Johor)",
+                        bm: "UiTM Segamat (UiTM Cawangan Johor)"
+                    },
+                    coords: "&#128205; 2.5236&deg; N, 102.8256&deg; E &bull; Segamat, Johor",
+                    desc: {
+                        en: "Home to my Diploma in Information Management (JSI 110 5C) under the Faculty of Information Science.",
+                        bm: "Tempat pengajian Diploma Pengurusan Maklumat (JSI 110 5C) di bawah Fakulti Sains Maklumat."
+                    },
+                    period: {
+                        en: "2024 &ndash; 2027 (Part 5)",
+                        bm: "2024 &ndash; 2027 (Bahagian 5)"
+                    },
+                    highlight: {
+                        en: "CGPA 3.84 &bull; Information Management",
+                        bm: "CGPA 3.84 &bull; Pengurusan Maklumat"
+                    },
+                    mapUrl: "https://www.google.com/maps/search/?api=1&query=UiTM+Cawangan+Johor+Kampus+Segamat"
+                }
+            };
+
+            let activeSchoolKey = "uitm";
+
+            const pinBtns = document.querySelectorAll(".school-pin-btn");
+            const indicatorEl = document.getElementById("active-pin-indicator");
+            const badgeEl = document.getElementById("insp-badge");
+            const titleEl = document.getElementById("insp-title");
+            const coordsEl = document.getElementById("insp-coords");
+            const descEl = document.getElementById("insp-desc");
+            const periodEl = document.getElementById("insp-period");
+            const highlightEl = document.getElementById("insp-highlight");
+            const mapLinkEl = document.getElementById("insp-gmap-link");
+            const boardEl = document.getElementById("school-3d-board");
+
+            function renderInspector() {
+                const data = schoolDetails[activeSchoolKey];
+                if (!data) return;
+
+                const currentLang = lang === "bm" ? "bm" : "en";
+                if (indicatorEl) indicatorEl.textContent = data.indicator[currentLang];
+                if (badgeEl) badgeEl.textContent = data.badge[currentLang];
+                if (titleEl) titleEl.textContent = data.title[currentLang];
+                if (coordsEl) coordsEl.innerHTML = data.coords;
+                if (descEl) descEl.textContent = data.desc[currentLang];
+                if (periodEl) periodEl.innerHTML = data.period[currentLang];
+                if (highlightEl) highlightEl.innerHTML = data.highlight[currentLang];
+                if (mapLinkEl) mapLinkEl.href = data.mapUrl;
+            }
+
+            function selectSchoolPin(key) {
+                if (!schoolDetails[key]) return;
+                activeSchoolKey = key;
+
+                pinBtns.forEach((btn) => {
+                    btn.classList.toggle("active", btn.dataset.school === key);
+                });
+
+                renderInspector();
+            }
+
+            pinBtns.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    selectSchoolPin(btn.dataset.school);
+                });
+            });
+
+            if (boardEl) {
+                boardEl.addEventListener("mousemove", (e) => {
+                    const rect = boardEl.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    boardEl.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+                });
+
+                boardEl.addEventListener("mouseleave", () => {
+                    boardEl.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+                });
+            }
+
+            function updatePageLanguage(selectedLang) {
+                lang = selectedLang;
+                localStorage.setItem("siteLang", lang);
+                document.documentElement.lang = lang === "bm" ? "ms" : "en";
+
+                document.querySelectorAll("[data-en][data-bm]").forEach((el) => {
+                    el.innerHTML = el.getAttribute(lang === "bm" ? "data-bm" : "data-en");
+                });
+
+                if (langBtn) {
+                    langBtn.textContent = lang === "bm" ? "EN" : "BM";
+                }
+
+                renderInspector();
+            }
+
+            if (langBtn) {
+                langBtn.addEventListener("click", () => {
+                    updatePageLanguage(lang === "en" ? "bm" : "en");
+                });
+            }
+
+            updatePageLanguage(lang);
+            selectSchoolPin(activeSchoolKey);
+        });
+    </script>
+</body>
+</html>
