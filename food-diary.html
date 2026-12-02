@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Nurqistina Balqis Binti Suhaidi">
+    <meta name="description" content="Food Diary — Favourite Foods, Drinks, Desserts & Restaurants of Miss Balqis (IMD 318)">
+    <title>FOOD DIARY | The Archive of Miss Balqis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================================================
+           FOOD DIARY EDITORIAL MENU & CULINARY ARCHIVE STYLES
+           ========================================================================== */
+        .food-page-hero {
+            background: radial-gradient(circle at 50% 25%, var(--walnut-brown) 0%, var(--autumn-soil) 85%);
+            padding: 46px 32px 54px;
+            text-align: center;
+            border-bottom: 1px solid var(--gold-hairline);
+            position: relative;
+            z-index: 10;
+        }
+
+        .food-page-hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+            letter-spacing: 3px;
+            color: var(--oat-milk);
+            margin-bottom: 10px;
+        }
+
+        .food-page-hero p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 21px;
+            color: var(--oat-soft);
+            max-width: 700px;
+            margin: 0 auto 22px;
+        }
+
+        .back-biodata-pill {
+            display: inline-block;
+            text-decoration: none;
+            background-color: var(--oat-milk);
+            color: var(--autumn-soil);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 9px 20px;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .back-biodata-pill:hover {
+            background-color: var(--fall-moss);
+            color: var(--oat-milk);
+        }
+
+        /* Oat Milk Spread Section */
+        .food-spread-light {
+            background-color: var(--oat-milk);
+            color: var(--autumn-soil);
+            padding: 64px 32px 76px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .food-container {
+            max-width: 1260px;
+            margin: 0 auto;
+        }
+
+        .food-section-bar {
+            background-color: var(--fall-moss);
+            color: var(--oat-milk);
+            padding: 13px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--autumn-soil);
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px rgba(54, 42, 34, 0.14);
+        }
+
+        .food-section-bar.spaced {
+            margin-top: 56px;
+        }
+
+        .food-bar-title {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+        }
+
+        .food-bar-tag {
+            font-size: 10.5px;
+            letter-spacing: 2.2px;
+            font-weight: 600;
+            opacity: 0.92;
+        }
+
+        /* Editorial Culinary Cards Grid */
+        .culinary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .culinary-card {
+            background-color: var(--oat-soft);
+            border: 1.5px solid var(--walnut-brown);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 26px rgba(54, 42, 34, 0.1);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+
+        .culinary-card:hover {
+            border-color: var(--autumn-soil);
+            box-shadow: 0 22px 42px rgba(54, 42, 34, 0.22);
+        }
+
+        .culinary-img-wrap {
+            position: relative;
+            height: 190px;
+            overflow: hidden;
+            border-bottom: 1.5px solid var(--walnut-brown);
+        }
+
+        .culinary-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .culinary-card:hover .culinary-img-wrap img {
+            transform: scale(1.07);
+        }
+
+        .culinary-num-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: var(--autumn-soil);
+            color: var(--oat-milk);
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 5px 11px;
+            border-radius: 50px;
+        }
+
+        .culinary-body {
+            padding: 18px 20px 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .culinary-category-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--fall-moss);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .culinary-item-name {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--autumn-soil);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .culinary-note {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 17px;
+            line-height: 1.45;
+            color: var(--walnut-brown);
+        }
+
+        /* Autumn Soil Dark Section for Fav Restaurants */
+        .restaurants-dark-section {
+            background-color: var(--autumn-soil);
+            color: var(--oat-milk);
+            padding: 72px 32px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .restaurants-header {
+            max-width: 1260px;
+            margin: 0 auto 38px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid var(--gold-hairline);
+            padding-bottom: 18px;
+        }
+
+        .restaurants-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+            letter-spacing: 2px;
+        }
+
+        .restaurants-header p {
+            font-size: 13px;
+            color: var(--oat-soft);
+            max-width: 440px;
+        }
+
+        .restaurants-three-grid {
+            max-width: 1260px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+
+        .restaurant-spot-card {
+            background-color: var(--walnut-brown);
+            border: 1.5px solid var(--gold-hairline);
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: var(--shadow-3d);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+
+        .restaurant-spot-card:hover {
+            background-color: var(--fall-moss);
+            border-color: var(--oat-milk);
+        }
+
+        .spot-badge {
+            display: inline-block;
+            background-color: var(--autumn-soil);
+            color: var(--oat-milk);
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 5px 12px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+
+        .spot-title {
+            font-family: 'Cinzel', serif;
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--oat-milk);
+            margin-bottom: 10px;
+            letter-spacing: 1.2px;
+        }
+
+        .spot-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--oat-soft);
+        }
+
+        @media (max-width: 1024px) {
+            .culinary-grid,
+            .restaurants-three-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .culinary-grid,
+            .restaurants-three-grid {
+                grid-template-columns: 1fr;
+            }
+            .food-section-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="luxury-3d-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Masthead Strip -->
+    <div class="top-masthead-strip">
+        <span>CHAPTER I &bull; FACTS ABOUT ME</span>
+        <span class="masthead-center">THE ARCHIVE OF MISS BALQIS</span>
+        <span>CULINARY &amp; CAFE DIARY</span>
+    </div>
+
+    <!-- Main Editorial Header -->
+    <header class="editorial-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-lockup" title="Return to Home">
+                <div class="monogram-seal-3d">
+                    <div class="seal-ring">
+                        <span>MB</span>
+                    </div>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-top">the archive</span>
+                    <span class="brand-bottom">of miss balqis</span>
+                </div>
+            </a>
+
+            <nav class="pill-nav" aria-label="Main Website Navigation">
+                <a href="index.html" class="nav-pill" data-en="HOME" data-bm="UTAMA">HOME</a>
+                <a href="biodata.html" class="nav-pill active" data-en="BIO DATA" data-bm="BIODATA">BIO DATA</a>
+                <a href="experience.html" class="nav-pill" data-en="EXPERIENCE" data-bm="PENGALAMAN">EXPERIENCE</a>
+                <a href="education.html" class="nav-pill" data-en="EDUCATION" data-bm="PENDIDIKAN">EDUCATION</a>
+                <a href="family.html" class="nav-pill" data-en="FAMILY" data-bm="KELUARGA">FAMILY</a>
+                <a href="gallery.html" class="nav-pill" data-en="GALLERY" data-bm="GALERI">GALLERY</a>
+                <a href="contact.html" class="nav-pill" data-en="CONTACT" data-bm="HUBUNGI">CONTACT</a>
+            </nav>
+
+            <!-- Language Switcher (EN / BM) & Accessibility Controls -->
+            <div class="a11y-controls" role="group" aria-label="Language and Accessibility Controls">
+                <button type="button" id="btn-lang-toggle" class="a11y-btn lang-btn" title="Switch Language: English / Bahasa Melayu">BM</button>
+                <button type="button" id="btn-font-dec" class="a11y-btn" title="Decrease Font Size">A<sup>&minus;</sup></button>
+                <button type="button" id="btn-font-inc" class="a11y-btn" title="Increase Font Size">A<sup>+</sup></button>
+                <button type="button" id="btn-contrast" class="a11y-btn" title="Toggle High Contrast">&#9680;</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="food-page-hero">
+        <h1 data-en="FOOD DIARY" data-bm="DIARI MAKANAN">FOOD DIARY</h1>
+        <p data-en="&ldquo;A tasting journal of my favourite comfort dishes, iced sips, sweet desserts, and cherished dining spots.&rdquo;"
+           data-bm="&ldquo;Catatan rasa untuk hidangan kegemaran, minuman sejuk, manisan pencuci mulut, dan tempat makan kesukaan saya.&rdquo;">
+            &ldquo;A tasting journal of my favourite comfort dishes, iced sips, sweet desserts, and cherished dining spots.&rdquo;
+        </p>
+        <a href="biodata.html" class="back-biodata-pill" data-en="&larr; BACK TO BIO DATA" data-bm="&larr; KEMBALI KE BIODATA">&larr; BACK TO BIO DATA</a>
+    </section>
+
+    <!-- PART 1, 2 & 3: FAV FOOD, FAV DRINK & FAV DESSERT -->
+    <section class="food-spread-light">
+        <div class="food-container">
+
+            <!-- 1) FAV FOOD -->
+            <div class="food-section-bar">
+                <span class="food-bar-title" data-en="01 &bull; FAV FOOD" data-bm="01 &bull; MAKANAN KEGEMARAN">01 &bull; FAV FOOD</span>
+                <span class="food-bar-tag" data-en="SAVOURY &amp; COMFORT DISHES" data-bm="HIDANGAN UTAMA &amp; SELERA">SAVOURY &amp; COMFORT DISHES</span>
+            </div>
+
+            <div class="culinary-grid">
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#01</span>
+                        <img src="food-ayam-masak-merah.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80'"
+                             alt="Ayam Masak Merah">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="MALAY CLASSIC" data-bm="KLASIK MELAYU">MALAY CLASSIC</span>
+                        <h2 class="culinary-item-name">Ayam Masak Merah</h2>
+                        <p class="culinary-note"
+                           data-en="Rich, aromatic tomato-spiced chicken sauce that pairs effortlessly with warm rice."
+                           data-bm="Kuah merah berempah tomato yang pekat dan harum, memang ngam dimakan bersama nasi panas.">
+                            Rich, aromatic tomato-spiced chicken sauce that pairs effortlessly with warm rice.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#02</span>
+                        <img src="food-ikan-keli-sambal.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80'"
+                             alt="Ikan Keli Sambal">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="SPICY FAVOURITE" data-bm="PEDAS KEGEMARAN">SPICY FAVOURITE</span>
+                        <h2 class="culinary-item-name">Ikan Keli Sambal</h2>
+                        <p class="culinary-note"
+                           data-en="Crispy fried catfish coated in savoury, spicy sambal for an unmistakable local kick."
+                           data-bm="Ikan keli rangup bersalut sambal pedas beraroma yang membangkitkan selera.">
+                            Crispy fried catfish coated in savoury, spicy sambal for an unmistakable local kick.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#03</span>
+                        <img src="food-lasagna.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=600&q=80'"
+                             alt="Lasagna">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="BAKED COMFORT" data-bm="HIDANGAN BAKAR">BAKED COMFORT</span>
+                        <h2 class="culinary-item-name">Lasagna</h2>
+                        <p class="culinary-note"
+                           data-en="Layered pasta sheets, savoury sauce, and melted golden cheese baked to perfection."
+                           data-bm="Lapisan pasta, sos menyelerakan, dan keju cair keemasan yang dibakar sempurna.">
+                            Layered pasta sheets, savoury sauce, and melted golden cheese baked to perfection.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#04</span>
+                        <img src="food-creamy-tomyam-pasta.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80'"
+                             alt="Creamy Tomyam Pasta">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="FUSION BITE" data-bm="FUSYEN KEGEMARAN">FUSION BITE</span>
+                        <h2 class="culinary-item-name">Creamy Tomyam Pasta</h2>
+                        <p class="culinary-note"
+                           data-en="Velvety cream meets tangy, spicy tomyam notes in every twirl of pasta."
+                           data-bm="Krim berkrim berpadu rasa tomyam yang masam pedas dalam setiap suapan pasta.">
+                            Velvety cream meets tangy, spicy tomyam notes in every twirl of pasta.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#05</span>
+                        <img src="food-nasi-lemak-paru.jpeg"
+                             onerror="this.src='https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80'"
+                             alt="Nasi Lemak Paru Sambal">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="HERITAGE PLATE" data-bm="JUADAH WARISAN">HERITAGE PLATE</span>
+                        <h2 class="culinary-item-name">Nasi Lemak Paru Sambal</h2>
+                        <p class="culinary-note"
+                           data-en="Fragrant coconut rice paired with crispy, spiced beef paru and rich sambal."
+                           data-bm="Nasi lemak harum berlemak dipadankan dengan paru berempah rangup dan sambal padu.">
+                            Fragrant coconut rice paired with crispy, spiced beef paru and rich sambal.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#06</span>
+                        <img src="food-bibimbap.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=600&q=80'"
+                             alt="Bibimbap">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="KOREAN BOWL" data-bm="HIDANGAN KOREA">KOREAN BOWL</span>
+                        <h2 class="culinary-item-name">Bibimbap</h2>
+                        <p class="culinary-note"
+                           data-en="A vibrant bowl of seasoned vegetables, protein, and savoury sauce mixed together."
+                           data-bm="Semangkuk sayur-sayuran berperisa, lauk, dan sos yang digaul sebati penuh warna.">
+                            A vibrant bowl of seasoned vegetables, protein, and savoury sauce mixed together.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#07</span>
+                        <img src="food-kimchi-fried-rice.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80'"
+                             alt="Kimchi Fried Rice">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="WOK FAVOURITE" data-bm="NASI GORENG">WOK FAVOURITE</span>
+                        <h2 class="culinary-item-name">Kimchi Fried Rice</h2>
+                        <p class="culinary-note"
+                           data-en="Zesty, tangy fried rice tossed with kimchi for bold flavour and warmth."
+                           data-bm="Nasi goreng berperisa kimchi yang masam pedas dan menyelerakan.">
+                            Zesty, tangy fried rice tossed with kimchi for bold flavour and warmth.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 2) FAV DRINK -->
+            <div class="food-section-bar spaced">
+                <span class="food-bar-title" data-en="02 &bull; FAV DRINK" data-bm="02 &bull; MINUMAN KEGEMARAN">02 &bull; FAV DRINK</span>
+                <span class="food-bar-tag" data-en="ICED SIPS &amp; CLASSICS" data-bm="MINUMAN SEJUK &amp; KLASIK">ICED SIPS &amp; CLASSICS</span>
+            </div>
+
+            <div class="culinary-grid">
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#01</span>
+                        <img src="drink-ice-latte.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80'"
+                             alt="Ice Latte">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="DAILY ESPRESSO" data-bm="KOPI HARIAN">DAILY ESPRESSO</span>
+                        <h2 class="culinary-item-name">Ice Latte</h2>
+                        <p class="culinary-note"
+                           data-en="Smooth chilled milk swirled with espresso for an effortless pick-me-up."
+                           data-bm="Susu sejuk yang lembut digabungkan dengan espreso untuk menyegarkan hari.">
+                            Smooth chilled milk swirled with espresso for an effortless pick-me-up.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#02</span>
+                        <img src="drink-buttercreme-latte.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80'"
+                             alt="Buttercreme Latte">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="CREAMY TREAT" data-bm="KOPI BERKRIM">CREAMY TREAT</span>
+                        <h2 class="culinary-item-name">Buttercreme Latte</h2>
+                        <p class="culinary-note"
+                           data-en="Sweet, velvety buttercreme notes layered over iced coffee for a dessert-like sip."
+                           data-bm="Aroma buttercreme yang manis berkrim di atas kopi ais yang menyelerakan.">
+                            Sweet, velvety buttercreme notes layered over iced coffee for a dessert-like sip.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#03</span>
+                        <img src="drink-ice-milo.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80'"
+                             alt="Ice Milo">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="CHOCOLATE CLASSIC" data-bm="COKLAT KLASIK">CHOCOLATE CLASSIC</span>
+                        <h2 class="culinary-item-name">Ice Milo</h2>
+                        <p class="culinary-note"
+                           data-en="A timeless malted chocolate favourite served ice-cold on warm afternoons."
+                           data-bm="Minuman coklat malt sepanjang zaman yang paling sedap dinikmati ketika cuaca panas.">
+                            A timeless malted chocolate favourite served ice-cold on warm afternoons.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#04</span>
+                        <img src="drink-teh-tarik.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=600&q=80'"
+                             alt="Teh Tarik">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="LOCAL ICON" data-bm="IKON TEMPATAN">LOCAL ICON</span>
+                        <h2 class="culinary-item-name">Teh Tarik</h2>
+                        <p class="culinary-note"
+                           data-en="Frothy pulled tea with balanced sweetness and tea depth anytime of day."
+                           data-bm="Teh tarik berbuih dengan kemanisan seimbang dan aroma teh yang memikat.">
+                            Frothy pulled tea with balanced sweetness and tea depth anytime of day.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#05</span>
+                        <img src="drink-matcha-caramel.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80'"
+                             alt="Ice Cheese Creme Caramel Matcha">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="SIGNATURE SIP" data-bm="MINUMAN ISTIMEWA">SIGNATURE SIP</span>
+                        <h2 class="culinary-item-name">Ice Cheese Creme Caramel Matcha</h2>
+                        <p class="culinary-note"
+                           data-en="Earthy matcha crowned with savoury cheese cream and caramel richness."
+                           data-bm="Matcha beraroma digabungkan dengan krim keju dan karamel yang lemak manis.">
+                            Earthy matcha crowned with savoury cheese cream and caramel richness.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 3) FAV DESSERT (ADDED SECTION) -->
+            <div class="food-section-bar spaced">
+                <span class="food-bar-title" data-en="03 &bull; FAV DESSERT" data-bm="03 &bull; PEMANIS MULUT KEGEMARAN">03 &bull; FAV DESSERT</span>
+                <span class="food-bar-tag" data-en="CAKES &amp; KUIH MUIH" data-bm="KEK &amp; KUIH TRADISIONAL">CAKES &amp; KUIH TRADISIONAL</span>
+            </div>
+
+            <div class="culinary-grid">
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#01</span>
+                        <img src="dessert-chocolate-indulgence.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'"
+                             alt="Chocolate Indulgence Cake">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="CAKE SLICE" data-bm="POTONGAN KEK">CAKE SLICE</span>
+                        <h2 class="culinary-item-name">Chocolate Indulgence Cake</h2>
+                        <p class="culinary-note"
+                           data-en="Decadent chocolate layers and silky ganache for serious chocolate cravings."
+                           data-bm="Lapisan kek coklat yang mewah dan ganaj lembut untuk peminat coklat sejati.">
+                            Decadent chocolate layers and silky ganache for serious chocolate cravings.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#02</span>
+                        <img src="dessert-carrot-cake.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=80'"
+                             alt="Carrot Cake">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="SPICED CLASSIC" data-bm="KEK BEREMPAH">SPICED CLASSIC</span>
+                        <h2 class="culinary-item-name">Carrot Cake</h2>
+                        <p class="culinary-note"
+                           data-en="Moist, warmly spiced cake finished with smooth frosting."
+                           data-bm="Kek yang lembap dan harum berempah dengan lapisan frosting yang lembut.">
+                            Moist, warmly spiced cake finished with smooth frosting.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#03</span>
+                        <img src="dessert-chocolate-banana-cake.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=80'"
+                             alt="Chocolate Banana Cake">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="COZY BAKE" data-bm="KEK PISANG COKLAT">COZY BAKE</span>
+                        <h2 class="culinary-item-name">Chocolate Banana Cake</h2>
+                        <p class="culinary-note"
+                           data-en="Fragrant ripe banana paired with rich chocolate for a comforting sweet treat."
+                           data-bm="Haruman pisang masak digandingkan dengan coklat pekat yang menenangkan.">
+                            Fragrant ripe banana paired with rich chocolate for a comforting sweet treat.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#04</span>
+                        <img src="dessert-putu-piring.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80'"
+                             alt="Putu Piring">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="TRADITIONAL KUIH" data-bm="KUIH TRADISIONAL">TRADITIONAL KUIH</span>
+                        <h2 class="culinary-item-name">Putu Piring</h2>
+                        <p class="culinary-note"
+                           data-en="Steamed rice cake filled with melted palm sugar and topped with fresh grated coconut."
+                           data-bm="Kuih kukus berinti gula melaka cair dan ditaburi kelapa parut segar.">
+                            Steamed rice cake filled with melted palm sugar and topped with fresh grated coconut.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#05</span>
+                        <img src="dessert-onde-onde.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80'"
+                             alt="Onde-Onde">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="PANDAN DELIGHT" data-bm="MANISAN PANDAN">PANDAN DELIGHT</span>
+                        <h2 class="culinary-item-name">Onde-Onde</h2>
+                        <p class="culinary-note"
+                           data-en="Soft pandan balls bursting with sweet palm sugar centre and coconut coating."
+                           data-bm="Bola pandan lembut yang pecah dengan inti gula melaka manis di dalam.">
+                            Soft pandan balls bursting with sweet palm sugar centre and coconut coating.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="culinary-card tilt-3d" data-tilt>
+                    <div class="culinary-img-wrap">
+                        <span class="culinary-num-tag">#06</span>
+                        <img src="dessert-kuih-bingka-ubi.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80'"
+                             alt="Kuih Bingka Ubi">
+                    </div>
+                    <div class="culinary-body">
+                        <span class="culinary-category-label" data-en="BAKED KUIH" data-bm="KUIH BAKAR">BAKED KUIH</span>
+                        <h2 class="culinary-item-name">Kuih Bingka Ubi</h2>
+                        <p class="culinary-note"
+                           data-en="Golden-crusted baked tapioca cake with soft interior and classic coconut fragrance."
+                           data-bm="Bingka ubi bakar berkerak keemasan dengan tekstur lembut dan aroma santan.">
+                            Golden-crusted baked tapioca cake with soft interior and classic coconut fragrance.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PART 4: FAV RESTAURANT -->
+    <section class="restaurants-dark-section">
+        <div class="restaurants-header">
+            <div>
+                <span class="folio-label light" data-en="WHERE I LOVE TO EAT" data-bm="LOKASI MAKAN KESUKAAN">WHERE I LOVE TO EAT</span>
+                <h2 data-en="FAV RESTAURANT" data-bm="RESTORAN KEGEMARAN">FAV RESTAURANT</h2>
+            </div>
+            <p data-en="My go-to spots for late-night bites, comforting home meals, and sweet cake indulgences."
+               data-bm="Tempat pilihan utama saya untuk makan lewat malam, hidangan rumah yang selesa, dan manisan kek.">
+                My go-to spots for late-night bites, comforting home meals, and sweet cake indulgences.
+            </p>
+        </div>
+
+        <div class="restaurants-three-grid">
+            <article class="restaurant-spot-card tilt-3d" data-tilt>
+                <span class="spot-badge">SPOT #01</span>
+                <h3 class="spot-title">Mamak</h3>
+                <p class="spot-desc"
+                   data-en="The classic spot for Teh Tarik, late-night hangouts, and comforting Malaysian favourites."
+                   data-bm="Tempat klasik untuk Teh Tarik, lepak lewat malam, dan hidangan kegemaran tempatan.">
+                    The classic spot for Teh Tarik, late-night hangouts, and comforting Malaysian favourites.
+                </p>
+            </article>
+
+            <article class="restaurant-spot-card tilt-3d" data-tilt>
+                <span class="spot-badge">SPOT #02</span>
+                <h3 class="spot-title">My House</h3>
+                <p class="spot-desc"
+                   data-en="Nothing beats home-cooked meals, family warmth, and the peace of eating right at home."
+                   data-bm="Tiada yang menandingi masakan air tangan di rumah, kemesraan keluarga, dan suasana paling selesa.">
+                    Nothing beats home-cooked meals, family warmth, and the peace of eating right at home.
+                </p>
+            </article>
+
+            <article class="restaurant-spot-card tilt-3d" data-tilt>
+                <span class="spot-badge">SPOT #03</span>
+                <h3 class="spot-title">Gula Cakery</h3>
+                <p class="spot-desc"
+                   data-en="A sweet haven for cakes, pastries, and aesthetic treats whenever I want something special."
+                   data-bm="Syurga manisan untuk kek, pastri, dan pencuci mulut istimewa pada hari yang istimewa.">
+                    A sweet haven for cakes, pastries, and aesthetic treats whenever I want something special.
+                </p>
+            </article>
+        </div>
+    </section>
+
+   <!-- Centered Site Map Footer -->
+    <footer class="luxury-footer centered-sitemap-footer">
+        <div class="sitemap-footer-inner">
+            <div class="footer-monogram-lockup" aria-hidden="true">
+                <span>M</span>
+                <em class="footer-amp">&amp;</em>
+                <span>B</span>
+            </div>
+
+            <nav class="footer-sitemap-row" aria-label="Footer Site Map">
+                <span class="sitemap-heading">SITE MAP:</span>
+                <a href="index.html">HOME</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="biodata.html">ABOUT</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="education.html">EDUCATION</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="experience.html">EXPERIENCE</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="family.html">FAMILY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="gallery.html">GALLERY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="contact.html">CONTACT</a>
+            </nav>
+
+            <p class="footer-dates-line">
+                CREATED: 15 NOVEMBER 2026 &middot; LAST UPDATED: 30 NOVEMBER 2026 &middot; IMD 318 INDIVIDUAL PROJECT
+            </p>
+
+            <p class="footer-a11y-line">
+                ACCESSIBILITY SUPPORT: COMPATIBLE WITH SCREEN READERS &amp; W3C WAI GUIDELINES &middot; BEST VIEWED IN CHROME / EDGE (1920&times;1080)
+            </p>
+
+            <p class="footer-copyright-line">
+                &copy; 2026 NURQISTINA BALQIS BINTI SUHAIDI (2024254578) &middot; PERSONAL PORTFOLIO &amp; ARCHIVE
+            </p>
+
+            <a href="#top" class="back-to-top-link">BACK TO TOP &uarr;</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const langBtn = document.getElementById("btn-lang-toggle");
+            let lang = localStorage.getItem("siteLang") || "en";
+
+            function updatePageLanguage(selectedLang) {
+                lang = selectedLang;
+                localStorage.setItem("siteLang", lang);
+                document.documentElement.lang = lang === "bm" ? "ms" : "en";
+
+                document.querySelectorAll("[data-en][data-bm]").forEach((el) => {
+                    el.innerHTML = el.getAttribute(lang === "bm" ? "data-bm" : "data-en");
+                });
+
+                if (langBtn) {
+                    langBtn.textContent = lang === "bm" ? "EN" : "BM";
+                }
+            }
+
+            if (langBtn) {
+                langBtn.addEventListener("click", () => {
+                    updatePageLanguage(lang === "en" ? "bm" : "en");
+                });
+            }
+
+            updatePageLanguage(lang);
+        });
+    </script>
+</body>
+</html>
