@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Nurqistina Balqis Binti Suhaidi">
+    <meta name="description" content="Dream Vacation Timeline — Paris, London, Switzerland & Japan (IMD 318)">
+    <title>VACATION TIMELINE | The Archive of Miss Balqis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==========================================================================
+           VACATION TIMELINE, POLAROIDS & FLOATING TRAVEL EMOJIS
+           ========================================================================== */
+        .floating-travel-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 6;
+            overflow: hidden;
+        }
+
+        .travel-emoji-item {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.24;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+            user-select: none;
+        }
+
+        .emoji-plane-1 {
+            top: 18%;
+            left: -6%;
+            font-size: 34px;
+            animation: planeFlyAcross 22s linear infinite;
+        }
+
+        .emoji-plane-2 {
+            top: 68%;
+            left: -8%;
+            font-size: 26px;
+            animation: planeFlyAcross 28s linear 7s infinite;
+        }
+
+        .emoji-loc-1 {
+            top: 26%;
+            right: 5%;
+            animation: travelBob 5.5s ease-in-out infinite;
+        }
+
+        .emoji-loc-2 {
+            top: 76%;
+            right: 7%;
+            animation: travelBob 6.8s ease-in-out 1.4s infinite;
+        }
+
+        .emoji-passport-1 {
+            top: 44%;
+            left: 3%;
+            font-size: 30px;
+            animation: travelDrift 7.5s ease-in-out 0.8s infinite;
+        }
+
+        .emoji-ticket-1 {
+            top: 56%;
+            right: 3.5%;
+            font-size: 30px;
+            animation: travelDrift 8s ease-in-out 2s infinite;
+        }
+
+        @keyframes planeFlyAcross {
+            0% {
+                transform: translateX(-5vw) translateY(0px) rotate(12deg);
+            }
+            50% {
+                transform: translateX(52vw) translateY(-28px) rotate(8deg);
+            }
+            100% {
+                transform: translateX(112vw) translateY(10px) rotate(12deg);
+            }
+        }
+
+        @keyframes travelBob {
+            0%, 100% {
+                transform: translateY(0px) rotate(-6deg);
+            }
+            50% {
+                transform: translateY(-16px) rotate(6deg);
+            }
+        }
+
+        @keyframes travelDrift {
+            0%, 100% {
+                transform: translate(0px, 0px) rotate(-8deg);
+            }
+            50% {
+                transform: translate(12px, -14px) rotate(8deg);
+            }
+        }
+
+        /* Hero Banner */
+        .vacation-hero {
+            background: radial-gradient(circle at 50% 25%, var(--walnut-brown) 0%, var(--autumn-soil) 85%);
+            padding: 48px 32px 58px;
+            text-align: center;
+            border-bottom: 1px solid var(--gold-hairline);
+            position: relative;
+            z-index: 10;
+        }
+
+        .vacation-hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+            letter-spacing: 3px;
+            color: var(--oat-milk);
+            margin-bottom: 10px;
+        }
+
+        .vacation-hero p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 21px;
+            color: var(--oat-soft);
+            max-width: 700px;
+            margin: 0 auto 22px;
+        }
+
+        .back-biodata-pill {
+            display: inline-block;
+            text-decoration: none;
+            background-color: var(--oat-milk);
+            color: var(--autumn-soil);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 9px 20px;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .back-biodata-pill:hover {
+            background-color: var(--fall-moss);
+            color: var(--oat-milk);
+        }
+
+        /* Timeline Board on Oat Milk */
+        .timeline-board-section {
+            background-color: var(--oat-milk);
+            color: var(--autumn-soil);
+            padding: 68px 32px 86px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .timeline-wrapper {
+            max-width: 1220px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Center Vertical Timeline Line */
+        .timeline-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--fall-moss), var(--walnut-brown), var(--autumn-soil));
+            transform: translateX(-50%);
+        }
+
+        .timeline-stop {
+            display: grid;
+            grid-template-columns: 1fr 72px 1fr;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 76px;
+            position: relative;
+        }
+
+        .timeline-stop:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-node-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 4;
+        }
+
+        .timeline-step-badge {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: var(--autumn-soil);
+            color: var(--oat-milk);
+            border: 3px solid var(--fall-moss);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(54, 42, 34, 0.28);
+        }
+
+        /* Destination Editorial Story Card */
+        .destination-story-card {
+            background-color: var(--oat-soft);
+            border: 1.5px solid var(--walnut-brown);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 14px 32px rgba(54, 42, 34, 0.12);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+
+        .destination-story-card:hover {
+            border-color: var(--autumn-soil);
+            box-shadow: 0 22px 44px rgba(54, 42, 34, 0.22);
+        }
+
+        .dest-top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .dest-leg-tag {
+            background-color: var(--fall-moss);
+            color: var(--oat-milk);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 5px 12px;
+            border-radius: 50px;
+        }
+
+        .dest-coord {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.4px;
+            color: var(--walnut-brown);
+        }
+
+        .dest-country-title {
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--autumn-soil);
+            margin-bottom: 6px;
+            letter-spacing: 1.5px;
+        }
+
+        .dest-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 19px;
+            color: var(--walnut-brown);
+            margin-bottom: 14px;
+        }
+
+        .dest-description {
+            font-size: 13.5px;
+            line-height: 1.75;
+            color: var(--autumn-soil);
+            margin-bottom: 16px;
+        }
+
+        .dest-highlights {
+            list-style: none;
+            border-top: 1px solid var(--dark-hairline);
+            padding-top: 12px;
+            font-size: 12px;
+            color: var(--walnut-brown);
+        }
+
+        .dest-highlights li {
+            margin-bottom: 5px;
+        }
+
+        /* Bunch of Polaroids Cluster */
+        .polaroid-bunch {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 10px;
+        }
+
+        .polaroid-frame {
+            background-color: var(--oat-milk);
+            border: 1px solid var(--dark-hairline);
+            padding: 10px 10px 26px;
+            width: 175px;
+            box-shadow: 0 14px 28px rgba(54, 42, 34, 0.22);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+
+        .polaroid-frame:nth-child(1) {
+            transform: rotate(-6deg);
+        }
+
+        .polaroid-frame:nth-child(2) {
+            transform: rotate(4deg) translateY(-10px);
+            z-index: 2;
+        }
+
+        .polaroid-frame:nth-child(3) {
+            transform: rotate(-3deg) translateY(6px);
+        }
+
+        .polaroid-frame:hover {
+            transform: rotate(0deg) scale(1.08) translateY(-8px);
+            z-index: 10;
+            box-shadow: 0 24px 40px rgba(54, 42, 34, 0.32);
+        }
+
+        .polaroid-frame img {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid rgba(54, 42, 34, 0.12);
+        }
+
+        .polaroid-caption {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--autumn-soil);
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        /* Alternate Left/Right for Even Stops (London & Japan) */
+        .timeline-stop.even-stop .destination-story-card {
+            order: 3;
+        }
+        .timeline-stop.even-stop .timeline-node-center {
+            order: 2;
+        }
+        .timeline-stop.even-stop .polaroid-bunch {
+            order: 1;
+        }
+
+        @media (max-width: 960px) {
+            .timeline-wrapper::before {
+                left: 26px;
+            }
+
+            .timeline-stop,
+            .timeline-stop.even-stop {
+                grid-template-columns: 54px 1fr;
+                gap: 18px;
+            }
+
+            .timeline-node-center,
+            .timeline-stop.even-stop .timeline-node-center {
+                order: 1;
+                align-self: start;
+                margin-top: 10px;
+            }
+
+            .destination-story-card,
+            .timeline-stop.even-stop .destination-story-card {
+                order: 2;
+            }
+
+            .polaroid-bunch,
+            .timeline-stop.even-stop .polaroid-bunch {
+                order: 3;
+                grid-column: 2;
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .polaroid-frame {
+                width: calc(50% - 10px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="luxury-3d-canvas" aria-hidden="true"></canvas>
+
+    <!-- Animated Travel Emojis Across Body Page -->
+    <div class="floating-travel-layer" aria-hidden="true">
+        <span class="travel-emoji-item emoji-plane-1">&#9992;&#65039;</span>
+        <span class="travel-emoji-item emoji-plane-2">&#9992;&#65039;</span>
+        <span class="travel-emoji-item emoji-loc-1">&#128205;</span>
+        <span class="travel-emoji-item emoji-loc-2">&#128205;</span>
+        <span class="travel-emoji-item emoji-passport-1">&#128706;</span>
+        <span class="travel-emoji-item emoji-ticket-1">&#127915;</span>
+    </div>
+
+    <!-- Top Masthead Strip -->
+    <div class="top-masthead-strip">
+        <span>CHAPTER I &bull; FACTS ABOUT ME</span>
+        <span class="masthead-center">THE ARCHIVE OF MISS BALQIS</span>
+        <span>PASSPORT &amp; ITINERARY</span>
+    </div>
+
+    <!-- Main Editorial Header -->
+    <header class="editorial-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-lockup" title="Return to Home">
+                <div class="monogram-seal-3d">
+                    <div class="seal-ring">
+                        <span>MB</span>
+                    </div>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-top">the archive</span>
+                    <span class="brand-bottom">of miss balqis</span>
+                </div>
+            </a>
+
+            <nav class="pill-nav" aria-label="Main Website Navigation">
+                <a href="index.html" class="nav-pill" data-en="HOME" data-bm="UTAMA">HOME</a>
+                <a href="biodata.html" class="nav-pill active" data-en="BIO DATA" data-bm="BIODATA">BIO DATA</a>
+                <a href="experience.html" class="nav-pill" data-en="EXPERIENCE" data-bm="PENGALAMAN">EXPERIENCE</a>
+                <a href="education.html" class="nav-pill" data-en="EDUCATION" data-bm="PENDIDIKAN">EDUCATION</a>
+                <a href="family.html" class="nav-pill" data-en="FAMILY" data-bm="KELUARGA">FAMILY</a>
+                <a href="gallery.html" class="nav-pill" data-en="GALLERY" data-bm="GALERI">GALLERY</a>
+                <a href="contact.html" class="nav-pill" data-en="CONTACT" data-bm="HUBUNGI">CONTACT</a>
+            </nav>
+
+            <!-- Language Switcher (EN / BM) & Accessibility Controls -->
+            <div class="a11y-controls" role="group" aria-label="Language and Accessibility Controls">
+                <button type="button" id="btn-lang-toggle" class="a11y-btn lang-btn" title="Switch Language: English / Bahasa Melayu">BM</button>
+                <button type="button" id="btn-font-dec" class="a11y-btn" title="Decrease Font Size">A<sup>&minus;</sup></button>
+                <button type="button" id="btn-font-inc" class="a11y-btn" title="Increase Font Size">A<sup>+</sup></button>
+                <button type="button" id="btn-contrast" class="a11y-btn" title="Toggle High Contrast">&#9680;</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Vacation Hero -->
+    <section class="vacation-hero">
+        <h1 data-en="MY DREAM VACATION" data-bm="PERCUTIAN IMPIAN SAYA">MY DREAM VACATION</h1>
+        <p data-en="&ldquo;Four destinations on my bucket list&mdash;Paris, London, Switzerland, and Japan&mdash;captured through polaroid frames and travel dreams.&rdquo;"
+           data-bm="&ldquo;Empat destinasi dalam senarai impian saya&mdash;Paris, London, Switzerland, dan Jepun&mdash;diabadikan dalam bingkai polaroid dan impian kembara.&rdquo;">
+            &ldquo;Four destinations on my bucket list&mdash;Paris, London, Switzerland, and Japan&mdash;captured through polaroid frames and travel dreams.&rdquo;
+        </p>
+        <a href="biodata.html" class="back-biodata-pill" data-en="&larr; BACK TO BIO DATA" data-bm="&larr; KEMBALI KE BIODATA">&larr; BACK TO BIO DATA</a>
+    </section>
+
+    <!-- Timeline Board -->
+    <section class="timeline-board-section">
+        <div class="timeline-wrapper">
+
+            <!-- STOP 01: PARIS -->
+            <div class="timeline-stop">
+                <article class="destination-story-card tilt-3d" data-tilt>
+                    <div class="dest-top-meta">
+                        <span class="dest-leg-tag" data-en="STOP 01 &bull; FRANCE" data-bm="DESTINASI 01 &bull; PERANCIS">STOP 01 &bull; FRANCE</span>
+                        <span class="dest-coord">&#128205; 48.8566&deg; N, 2.3522&deg; E</span>
+                    </div>
+                    <h2 class="dest-country-title">PARIS</h2>
+                    <p class="dest-subtitle" data-en="The City of Light &amp; Editorial Romance" data-bm="Kota Cahaya &amp; Keindahan Editorial">The City of Light &amp; Editorial Romance</p>
+                    <p class="dest-description"
+                       data-en="Paris represents timeless elegance, classic architecture, and quiet morning walks along the Seine. I dream of experiencing golden-hour views of the Eiffel Tower, visiting the Louvre, and enjoying warm pastries at a corner cafe."
+                       data-bm="Paris melambangkan keanggunan abadi, seni bina klasik, dan suasana santai di tepi Sungai Seine. Saya mengimpikan pemandangan Menara Eiffel waktu senja, melawat Muzium Louvre, serta menikmati pastri hangat di kafe sudut jalan.">
+                        Paris represents timeless elegance, classic architecture, and quiet morning walks along the Seine. I dream of experiencing golden-hour views of the Eiffel Tower, visiting the Louvre, and enjoying warm pastries at a corner cafe.
+                    </p>
+                    <ul class="dest-highlights">
+                        <li data-en="&#127915; Bucket List: Eiffel Tower, Le Louvre &amp; Montmartre" data-bm="&#127915; Impian: Menara Eiffel, Le Louvre &amp; Montmartre">&#127915; Bucket List: Eiffel Tower, Le Louvre &amp; Montmartre</li>
+                        <li data-en="&#128706; Vibe: Classic chic, art galleries &amp; autumn strolls" data-bm="&#128706; Suasana: Klasik bergaya, galeri seni &amp; jalan santai">&#128706; Vibe: Classic chic, art galleries &amp; autumn strolls</li>
+                    </ul>
+                </article>
+
+                <div class="timeline-node-center">
+                    <span class="timeline-step-badge">01</span>
+                </div>
+
+                <div class="polaroid-bunch">
+                    <div class="polaroid-frame">
+                        <img src="paris-1.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=500&q=80'"
+                             alt="Eiffel Tower in Paris">
+                        <div class="polaroid-caption">Eiffel Tower</div>
+                    </div>
+                    <div class="polaroid-frame">
+                        <img src="paris-2.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1499856871958-5b96279eff16?auto=format&fit=crop&w=500&q=80'"
+                             alt="Parisian Streets and Seine">
+                        <div class="polaroid-caption">Parisian Streets</div>
+                    </div>
+                    <div class="polaroid-frame">
+                        <img src="paris-3.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1550340499-a6c60fc8287c?auto=format&fit=crop&w=500&q=80'"
+                             alt="Louvre Architecture in Paris">
+                        <div class="polaroid-caption">The Louvre</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STOP 02: LONDON -->
+            <div class="timeline-stop even-stop">
+                <article class="destination-story-card tilt-3d" data-tilt>
+                    <div class="dest-top-meta">
+                        <span class="dest-leg-tag" data-en="STOP 02 &bull; UNITED KINGDOM" data-bm="DESTINASI 02 &bull; UNITED KINGDOM">STOP 02 &bull; UNITED KINGDOM</span>
+                        <span class="dest-coord">&#128205; 51.5072&deg; N, 0.1276&deg; W</span>
+                    </div>
+                    <h2 class="dest-country-title">LONDON</h2>
+                    <p class="dest-subtitle" data-en="Heritage, Crisp Breezes &amp; City Charm" data-bm="Warisan Sejarah, Angin Dingin &amp; Pesona Kota">Heritage, Crisp Breezes &amp; City Charm</p>
+                    <p class="dest-description"
+                       data-en="London blends royal heritage with vibrant modern culture. From iconic red double-decker buses and historic clock towers to cozy bookshops and bustling markets, every corner feels like a scene from a classic film."
+                       data-bm="London menggabungkan warisan diraja dengan budaya moden yang meriah. Daripada bas merah dua tingkat ikonik dan menara jam bersejarah hingga kedai buku nyaman dan pasar meriah, setiap sudut terasa seperti babak filem klasik.">
+                        London blends royal heritage with vibrant modern culture. From iconic red double-decker buses and historic clock towers to cozy bookshops and bustling markets, every corner feels like a scene from a classic film.
+                    </p>
+                    <ul class="dest-highlights">
+                        <li data-en="&#127915; Bucket List: Big Ben, Tower Bridge &amp; Notting Hill" data-bm="&#127915; Impian: Big Ben, Tower Bridge &amp; Notting Hill">&#127915; Bucket List: Big Ben, Tower Bridge &amp; Notting Hill</li>
+                        <li data-en="&#128706; Vibe: Moody autumn coats, museums &amp; afternoon tea" data-bm="&#128706; Suasana: Kot musim luruh, muzium &amp; minum petang">&#128706; Vibe: Moody autumn coats, museums &amp; afternoon tea</li>
+                    </ul>
+                </article>
+
+                <div class="timeline-node-center">
+                    <span class="timeline-step-badge">02</span>
+                </div>
+
+                <div class="polaroid-bunch">
+                    <div class="polaroid-frame">
+                        <img src="media/london-1.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=500&q=80'"
+                             alt="Big Ben and Westminster London">
+                        <div class="polaroid-caption">Big Ben</div>
+                    </div>
+                    <div class="polaroid-frame">
+                        <img src="media/london-2.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=500&q=80'"
+                             alt="Tower Bridge London">
+                        <div class="polaroid-caption">Tower Bridge</div>
+                    </div>
+                    <div class="polaroid-frame">
+                        <img src="media/london-3.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=500&q=80'"
+                             alt="Classic London Street">
+                        <div class="polaroid-caption">City Streets</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STOP 03: SWITZERLAND -->
+            <div class="timeline-stop">
+                <article class="destination-story-card tilt-3d" data-tilt>
+                    <div class="dest-top-meta">
+                        <span class="dest-leg-tag" data-en="STOP 03 &bull; SWISS ALPS" data-bm="DESTINASI 03 &bull; PERGUNUNGAN SWISS">STOP 03 &bull; SWISS ALPS</span>
+                        <span class="dest-coord">&#128205; 46.8182&deg; N, 8.2275&deg; E</span>
+                    </div>
+                    <h2 class="dest-country-title">SWITZERLAND</h2>
+                    <p class="dest-subtitle" data-en="Alpine Serenity, Crystal Lakes &amp; Scenic Trains" data-bm="Ketenangan Alps, Tasik Jernih &amp; Kereta Api Pemandangan">Alpine Serenity, Crystal Lakes &amp; Scenic Trains</p>
+                    <p class="dest-description"
+                       data-en="Switzerland feels like a living postcard&mdash;snow-dusted mountain peaks, emerald alpine lakes, and peaceful panoramic train rides. It is the ultimate sanctuary to breathe fresh mountain air and unwind."
+                       data-bm="Switzerland terasa seperti poskad hidup&mdash;puncak gunung bersalji, tasik pergunungan kehijauan, dan perjalanan kereta api panoramik yang tenang. Ia tempat paling sesuai untuk menghirup udara segar dan menenangkan fikiran.">
+                        Switzerland feels like a living postcard&mdash;snow-dusted mountain peaks, emerald alpine lakes, and peaceful panoramic train rides. It is the ultimate sanctuary to breathe fresh mountain air and unwind.
+                    </p>
+                    <ul class="dest-highlights">
+                        <li data-en="&#127915; Bucket List: Interlaken, Lake Brienz &amp; Swiss Alps" data-bm="&#127915; Impian: Interlaken, Tasik Brienz &amp; Pergunungan Alps">&#127915; Bucket List: Interlaken, Lake Brienz &amp; Swiss Alps</li>
+                        <li data-en="&#128706; Vibe: Serene nature, scenic rail &amp; crisp alpine air" data-bm="&#128706; Suasana: Alam semula jadi tenang &amp; udara segar pergunungan">&#128706; Vibe: Serene nature, scenic rail &amp; crisp alpine air</li>
+                    </ul>
+                </article>
+
+                <div class="timeline-node-center">
+                    <span class="timeline-step-badge">03</span>
+                </div>
+
+                <div class="polaroid-bunch">
+                    <div class="polaroid-frame">
+                        <img src="media/swiss-1.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=500&q=80'"
+                             alt="Swiss Alps Mountains">
+                        <div class="polaroid-caption">The Swiss Alps</div>
+                    </div>
+                    <div class="polaroid-frame">
+                        <img src="media/swiss-2.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=500&q=80'"
+                             alt="Mountain Peaks and Clouds">
+                        <div class="polaroid-caption">Alpine Peaks</div>
+                    </div>
+                    <div class="polaroid-frame">
+                        <img src="media/swiss-3.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=500&q=80'"
+                             alt="Calm Lake Reflection in Switzerland">
+                        <div class="polaroid-caption">Crystal Lakes</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STOP 04: JAPAN -->
+            <div class="timeline-stop even-stop">
+                <article class="destination-story-card tilt-3d" data-tilt>
+                    <div class="dest-top-meta">
+                        <span class="dest-leg-tag" data-en="STOP 04 &bull; JAPAN" data-bm="DESTINASI 04 &bull; JEPUN">STOP 04 &bull; JAPAN</span>
+                        <span class="dest-coord">&#128205; 35.6762&deg; N, 139.6503&deg; E</span>
+                    </div>
+                    <h2 class="dest-country-title">JAPAN</h2>
+                    <p class="dest-subtitle" data-en="Harmony of Tradition, Lantern Glow &amp; Modernity" data-bm="Harmoni Tradisi, Cahaya Tanglung &amp; Kemodenan">Harmony of Tradition, Lantern Glow &amp; Modernity</p>
+                    <p class="dest-description"
+                       data-en="Japan fascinates me with its effortless harmony between ancient shrines, tranquil gardens, and lively city streets. From Kyoto&rsquo;s traditional lanes to Tokyo&rsquo;s glowing nights, every detail feels thoughtfully crafted."
+                       data-bm="Jepun memikat saya dengan keharmonian antara kuil bersejarah, taman yang damai, dan jalan bandar yang meriah. Daripada lorong tradisional Kyoto hingga cahaya malam Tokyo, setiap perincian terasa begitu tersusun dan indah.">
+                        Japan fascinates me with its effortless harmony between ancient shrines, tranquil gardens, and lively city streets. From Kyoto&rsquo;s traditional lanes to Tokyo&rsquo;s glowing nights, every detail feels thoughtfully crafted.
+                    </p>
+                    <ul class="dest-highlights">
+                        <li data-en="&#127915; Bucket List: Kyoto Shrines, Mount Fuji &amp; Tokyo" data-bm="&#127915; Impian: Kuil Kyoto, Gunung Fuji &amp; Tokyo">&#127915; Bucket List: Kyoto Shrines, Mount Fuji &amp; Tokyo</li>
+                        <li data-en="&#128706; Vibe: Matcha cafes, seasonal blooms &amp; seamless travel" data-bm="&#128706; Suasana: Kafe matcha, bunga bermusim &amp; perjalanan lancar">&#128706; Vibe: Matcha cafes, seasonal blooms &amp; seamless travel</li>
+                    </ul>
+                </article>
+
+                <div class="timeline-node-center">
+                    <span class="timeline-step-badge">04</span>
+                </div>
+
+                <div class="polaroid-bunch">
+                    <div class="polaroid-frame">
+                        <img src="media/japan-1.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=500&q=80'"
+                             alt="Kyoto Traditional Street in Japan">
+                        <div class="polaroid-caption">Kyoto Heritage</div>
+                    </div>
+                    <div class="polaroid-frame">
+                        <img src="media/japan-2.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=500&q=80'"
+                             alt="Tokyo Cityscape at Dusk">
+                        <div class="polaroid-caption">Tokyo Lights</div>
+                    </div>
+                    <div class="polaroid-frame">
+                        <img src="media/japan-3.jpg"
+                             onerror="this.src='https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=500&q=80'"
+                             alt="Mount Fuji View in Japan">
+                        <div class="polaroid-caption">Mount Fuji</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+  <!-- Centered Site Map Footer -->
+    <footer class="luxury-footer centered-sitemap-footer">
+        <div class="sitemap-footer-inner">
+            <div class="footer-monogram-lockup" aria-hidden="true">
+                <span>M</span>
+                <em class="footer-amp">&amp;</em>
+                <span>B</span>
+            </div>
+
+            <nav class="footer-sitemap-row" aria-label="Footer Site Map">
+                <span class="sitemap-heading">SITE MAP:</span>
+                <a href="index.html">HOME</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="biodata.html">ABOUT</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="education.html">EDUCATION</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="experience.html">EXPERIENCE</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="family.html">FAMILY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="gallery.html">GALLERY</a>
+                <span class="sitemap-sep">&middot;</span>
+                <a href="contact.html">CONTACT</a>
+            </nav>
+
+            <p class="footer-dates-line">
+                CREATED: 15 NOVEMBER 2026 &middot; LAST UPDATED: 30 NOVEMBER 2026 &middot; IMD 318 INDIVIDUAL PROJECT
+            </p>
+
+            <p class="footer-a11y-line">
+                ACCESSIBILITY SUPPORT: COMPATIBLE WITH SCREEN READERS &amp; W3C WAI GUIDELINES &middot; BEST VIEWED IN CHROME / EDGE (1920&times;1080)
+            </p>
+
+            <p class="footer-copyright-line">
+                &copy; 2026 NURQISTINA BALQIS BINTI SUHAIDI (2024254578) &middot; PERSONAL PORTFOLIO &amp; ARCHIVE
+            </p>
+
+            <a href="#top" class="back-to-top-link">BACK TO TOP &uarr;</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const langBtn = document.getElementById("btn-lang-toggle");
+            let lang = localStorage.getItem("siteLang") || "en";
+
+            function updatePageLanguage(selectedLang) {
+                lang = selectedLang;
+                localStorage.setItem("siteLang", lang);
+                document.documentElement.lang = lang === "bm" ? "ms" : "en";
+
+                document.querySelectorAll("[data-en][data-bm]").forEach((el) => {
+                    el.innerHTML = el.getAttribute(lang === "bm" ? "data-bm" : "data-en");
+                });
+
+                if (langBtn) {
+                    langBtn.textContent = lang === "bm" ? "EN" : "BM";
+                }
+            }
+
+            if (langBtn) {
+                langBtn.addEventListener("click", () => {
+                    updatePageLanguage(lang === "en" ? "bm" : "en");
+                });
+            }
+
+            updatePageLanguage(lang);
+        });
+    </script>
+</body>
+</html>
